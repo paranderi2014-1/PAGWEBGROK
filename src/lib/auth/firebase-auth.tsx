@@ -141,29 +141,37 @@ export function FirebaseAuthProvider({ children }: { children: ReactNode }) {
       return;
     }
     let active = true;
-    // Persistencia explícita: la sesión debe sobrevivir a una recarga.
-    void setPersistence(auth, browserLocalPersistence).catch(() => {
-      /* El navegador puede restringir el almacenamiento; la sesión sigue en memoria. */
-    });
-    const unsubscribe = onAuthStateChanged(
-      auth,
-      (nextUser) => {
+    let unsubscribe = () => {};
+    let guard: ReturnType<typeof setTimeout> | undefined;
+
+    // Establecer persistencia local ANTES de observar la sesión o permitir acciones.
+    void setPersistence(auth, browserLocalPersistence)
+      .catch(() => {
+        /* Si el navegador bloquea el almacenamiento, Firebase mantiene la sesión en memoria. */
+      })
+      .finally(() => {
         if (!active) return;
-        setUser(nextUser);
-        setReady(true);
-      },
-      () => {
-        if (!active) return;
-        setReady(true);
-      },
-    );
-    // Red de seguridad: si el SDK no responde, la interfaz no queda bloqueada.
-    const guard = setTimeout(() => {
-      if (active) setReady(true);
-    }, ACTION_TIMEOUT_MS);
+        unsubscribe = onAuthStateChanged(
+          auth,
+          (nextUser) => {
+            if (!active) return;
+            setUser(nextUser);
+            setReady(true);
+          },
+          () => {
+            if (!active) return;
+            setReady(true);
+          },
+        );
+        // Red de seguridad: la interfaz no queda bloqueada si el SDK no responde.
+        guard = setTimeout(() => {
+          if (active) setReady(true);
+        }, ACTION_TIMEOUT_MS);
+      });
+
     return () => {
       active = false;
-      clearTimeout(guard);
+      if (guard) clearTimeout(guard);
       unsubscribe();
     };
   }, []);
