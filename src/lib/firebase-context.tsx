@@ -60,7 +60,7 @@ export function FirebaseProvider({ children }: { children: ReactNode }) {
     return () => {
       active = false;
     };
-  }, [authReady, user?.uid]);
+  }, [authReady, user]);
 
   const signInWithGoogle = useCallback(async () => {
     setWorkspaceBusy(true);
