@@ -1,10 +1,10 @@
 /**
  * Configuración pública de Firebase, leída del entorno.
  *
- * La configuración anterior vivía en `firebase-applet-config.json` con la
- * apiKey redactada (`"******"`) y un projectId distinto del proyecto declarado
- * (`pagina-web-oficial-12apps`): toda petición de Firebase Auth respondía
- * `auth/api-key-not-valid`. Ésa era la causa raíz del fallo de acceso.
+ * La configuración anterior vivía en `firebase-applet-config.json` y apuntaba
+ * a un proyecto Firebase distinto del proyecto oficial declarado
+ * (`pagina-web-oficial-12apps`). Para evitar volver a usar esa configuración,
+ * el portal toma los datos públicos exclusivamente del entorno de compilación.
  *
  * Estas claves son configuración pública de cliente (no secretos), pero no se
  * escriben en el repositorio: se entregan por variables `VITE_FIREBASE_*` para
