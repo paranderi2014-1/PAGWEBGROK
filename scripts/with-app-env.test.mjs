@@ -59,8 +59,14 @@ test("an explicit process-env override wins over the file", () => {
   assert.equal(merged.PATH, "/usr/bin");
 });
 
-test("the template ships auth off", () => {
-  assert.deepEqual(readAppEnv(projectRoot()), { VITE_AUTH_ENABLED: "false" });
+test("the template ships auth off and the official Firebase web config", () => {
+  const env = readAppEnv(projectRoot());
+  assert.equal(env.VITE_AUTH_ENABLED, "false");
+  assert.equal(env.VITE_FIREBASE_PROJECT_ID, "pagina-web-oficial-12apps");
+  assert.equal(env.VITE_FIREBASE_AUTH_DOMAIN, "pagina-web-oficial-12apps.firebaseapp.com");
+  assert.ok(env.VITE_FIREBASE_API_KEY);
+  assert.ok(env.VITE_FIREBASE_APP_ID);
+  assert.equal(env.VITE_FIREBASE_MEASUREMENT_ID, "G-3PM9WCGD4D");
 });
 
 test("vite loadEnv resolves the wrapped value", () => {
