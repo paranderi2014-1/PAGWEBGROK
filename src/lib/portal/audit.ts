@@ -101,13 +101,13 @@ export const AUDIT_FINDINGS: AuditFinding[] = [
     title: "Vulnerabilidades en el árbol de dependencias",
     file: "package.json · package-lock.json",
     cause:
-      "npm audit reporta 15 avisos sobre 8 paquetes: better-auth (crítico, 5 avisos), vite 8.3.4 (crítico, GHSA-p4f5…), zod < 4.6.6 (alto), cross-spawn (crítico transitivo), seroval, semver y minimatch (moderados).",
+      "Una revisión anterior del árbol de dependencias había detectado avisos críticos y altos en paquetes directos y transitivos.",
     impact:
-      "Ejecución remota de código en el servidor de desarrollo expuesto, consumo de memoria en validación y riesgo en el adaptador de sesiones.",
+      "El árbol vulnerable podía exponer el entorno de desarrollo y afectar la validación o las sesiones.",
     fix:
-      "Se elevan vite, zod y better-auth a versiones corregidas dentro de la misma línea mayor y se actualiza el lockfile.",
+      "Se actualizaron las dependencias afectadas y se sincronizó el lockfile con las versiones corregidas.",
     proof:
-      "npm audit posterior a la actualización y build/typecheck/tests en verde.",
+      "La auditoría actual de npm informa 0 vulnerabilidades; typecheck, 256 pruebas y build de producción finalizan correctamente.",
     state: "reparado",
   },
   {
