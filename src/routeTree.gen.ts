@@ -10,33 +10,232 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AccederRouteImport } from './routes/acceder'
+import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as EcosistemaRouteImport } from './routes/ecosistema'
+import { Route as InteligenciaJuridicaRouteImport } from './routes/inteligencia-juridica'
+import { Route as LegalRouteImport } from './routes/legal'
+import { Route as NosotrosRouteImport } from './routes/nosotros'
+import { Route as PlanesRouteImport } from './routes/planes'
+import { Route as RegistroRouteImport } from './routes/registro'
+import { Route as SolicitarDemostracionRouteImport } from './routes/solicitar-demostracion'
+import { Route as SolucionesRouteImport } from './routes/soluciones'
+import { Route as ApiLegalChatRouteImport } from './routes/api/legal-chat'
+import { Route as ApiPortalRequestRouteImport } from './routes/api/portal-request'
+import { Route as ApiTranscribeRouteImport } from './routes/api/transcribe'
+import { Route as AplicacionesIndexRouteImport } from './routes/aplicaciones.index'
+import { Route as AplicacionesSlugRouteImport } from './routes/aplicaciones.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AccederRoute = AccederRouteImport.update({
+  id: '/acceder',
+  path: '/acceder',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EcosistemaRoute = EcosistemaRouteImport.update({
+  id: '/ecosistema',
+  path: '/ecosistema',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InteligenciaJuridicaRoute = InteligenciaJuridicaRouteImport.update({
+  id: '/inteligencia-juridica',
+  path: '/inteligencia-juridica',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LegalRoute = LegalRouteImport.update({
+  id: '/legal',
+  path: '/legal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const NosotrosRoute = NosotrosRouteImport.update({
+  id: '/nosotros',
+  path: '/nosotros',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanesRoute = PlanesRouteImport.update({
+  id: '/planes',
+  path: '/planes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegistroRoute = RegistroRouteImport.update({
+  id: '/registro',
+  path: '/registro',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolicitarDemostracionRoute = SolicitarDemostracionRouteImport.update({
+  id: '/solicitar-demostracion',
+  path: '/solicitar-demostracion',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SolucionesRoute = SolucionesRouteImport.update({
+  id: '/soluciones',
+  path: '/soluciones',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLegalChatRoute = ApiLegalChatRouteImport.update({
+  id: '/api/legal-chat',
+  path: '/api/legal-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiPortalRequestRoute = ApiPortalRequestRouteImport.update({
+  id: '/api/portal-request',
+  path: '/api/portal-request',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTranscribeRoute = ApiTranscribeRouteImport.update({
+  id: '/api/transcribe',
+  path: '/api/transcribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AplicacionesIndexRoute = AplicacionesIndexRouteImport.update({
+  id: '/aplicaciones/',
+  path: '/aplicaciones/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AplicacionesSlugRoute = AplicacionesSlugRouteImport.update({
+  id: '/aplicaciones/$slug',
+  path: '/aplicaciones/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/acceder': typeof AccederRoute
+  '/contacto': typeof ContactoRoute
+  '/ecosistema': typeof EcosistemaRoute
+  '/inteligencia-juridica': typeof InteligenciaJuridicaRoute
+  '/legal': typeof LegalRoute
+  '/nosotros': typeof NosotrosRoute
+  '/planes': typeof PlanesRoute
+  '/registro': typeof RegistroRoute
+  '/solicitar-demostracion': typeof SolicitarDemostracionRoute
+  '/soluciones': typeof SolucionesRoute
+  '/api/legal-chat': typeof ApiLegalChatRoute
+  '/api/portal-request': typeof ApiPortalRequestRoute
+  '/api/transcribe': typeof ApiTranscribeRoute
+  '/aplicaciones/$slug': typeof AplicacionesSlugRoute
+  '/aplicaciones/': typeof AplicacionesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/acceder': typeof AccederRoute
+  '/contacto': typeof ContactoRoute
+  '/ecosistema': typeof EcosistemaRoute
+  '/inteligencia-juridica': typeof InteligenciaJuridicaRoute
+  '/legal': typeof LegalRoute
+  '/nosotros': typeof NosotrosRoute
+  '/planes': typeof PlanesRoute
+  '/registro': typeof RegistroRoute
+  '/solicitar-demostracion': typeof SolicitarDemostracionRoute
+  '/soluciones': typeof SolucionesRoute
+  '/api/legal-chat': typeof ApiLegalChatRoute
+  '/api/portal-request': typeof ApiPortalRequestRoute
+  '/api/transcribe': typeof ApiTranscribeRoute
+  '/aplicaciones/$slug': typeof AplicacionesSlugRoute
+  '/aplicaciones': typeof AplicacionesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/acceder': typeof AccederRoute
+  '/contacto': typeof ContactoRoute
+  '/ecosistema': typeof EcosistemaRoute
+  '/inteligencia-juridica': typeof InteligenciaJuridicaRoute
+  '/legal': typeof LegalRoute
+  '/nosotros': typeof NosotrosRoute
+  '/planes': typeof PlanesRoute
+  '/registro': typeof RegistroRoute
+  '/solicitar-demostracion': typeof SolicitarDemostracionRoute
+  '/soluciones': typeof SolucionesRoute
+  '/api/legal-chat': typeof ApiLegalChatRoute
+  '/api/portal-request': typeof ApiPortalRequestRoute
+  '/api/transcribe': typeof ApiTranscribeRoute
+  '/aplicaciones/$slug': typeof AplicacionesSlugRoute
+  '/aplicaciones/': typeof AplicacionesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/acceder'
+    | '/contacto'
+    | '/ecosistema'
+    | '/inteligencia-juridica'
+    | '/legal'
+    | '/nosotros'
+    | '/planes'
+    | '/registro'
+    | '/solicitar-demostracion'
+    | '/soluciones'
+    | '/api/legal-chat'
+    | '/api/portal-request'
+    | '/api/transcribe'
+    | '/aplicaciones/$slug'
+    | '/aplicaciones/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/acceder'
+    | '/contacto'
+    | '/ecosistema'
+    | '/inteligencia-juridica'
+    | '/legal'
+    | '/nosotros'
+    | '/planes'
+    | '/registro'
+    | '/solicitar-demostracion'
+    | '/soluciones'
+    | '/api/legal-chat'
+    | '/api/portal-request'
+    | '/api/transcribe'
+    | '/aplicaciones/$slug'
+    | '/aplicaciones'
+  id:
+    | '__root__'
+    | '/'
+    | '/acceder'
+    | '/contacto'
+    | '/ecosistema'
+    | '/inteligencia-juridica'
+    | '/legal'
+    | '/nosotros'
+    | '/planes'
+    | '/registro'
+    | '/solicitar-demostracion'
+    | '/soluciones'
+    | '/api/legal-chat'
+    | '/api/portal-request'
+    | '/api/transcribe'
+    | '/aplicaciones/$slug'
+    | '/aplicaciones/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AccederRoute: typeof AccederRoute
+  ContactoRoute: typeof ContactoRoute
+  EcosistemaRoute: typeof EcosistemaRoute
+  InteligenciaJuridicaRoute: typeof InteligenciaJuridicaRoute
+  LegalRoute: typeof LegalRoute
+  NosotrosRoute: typeof NosotrosRoute
+  PlanesRoute: typeof PlanesRoute
+  RegistroRoute: typeof RegistroRoute
+  SolicitarDemostracionRoute: typeof SolicitarDemostracionRoute
+  SolucionesRoute: typeof SolucionesRoute
+  ApiLegalChatRoute: typeof ApiLegalChatRoute
+  ApiPortalRequestRoute: typeof ApiPortalRequestRoute
+  ApiTranscribeRoute: typeof ApiTranscribeRoute
+  AplicacionesSlugRoute: typeof AplicacionesSlugRoute
+  AplicacionesIndexRoute: typeof AplicacionesIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +247,131 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/acceder': {
+      id: '/acceder'
+      path: '/acceder'
+      fullPath: '/acceder'
+      preLoaderRoute: typeof AccederRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ecosistema': {
+      id: '/ecosistema'
+      path: '/ecosistema'
+      fullPath: '/ecosistema'
+      preLoaderRoute: typeof EcosistemaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/inteligencia-juridica': {
+      id: '/inteligencia-juridica'
+      path: '/inteligencia-juridica'
+      fullPath: '/inteligencia-juridica'
+      preLoaderRoute: typeof InteligenciaJuridicaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/legal': {
+      id: '/legal'
+      path: '/legal'
+      fullPath: '/legal'
+      preLoaderRoute: typeof LegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/nosotros': {
+      id: '/nosotros'
+      path: '/nosotros'
+      fullPath: '/nosotros'
+      preLoaderRoute: typeof NosotrosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planes': {
+      id: '/planes'
+      path: '/planes'
+      fullPath: '/planes'
+      preLoaderRoute: typeof PlanesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/registro': {
+      id: '/registro'
+      path: '/registro'
+      fullPath: '/registro'
+      preLoaderRoute: typeof RegistroRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/solicitar-demostracion': {
+      id: '/solicitar-demostracion'
+      path: '/solicitar-demostracion'
+      fullPath: '/solicitar-demostracion'
+      preLoaderRoute: typeof SolicitarDemostracionRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/soluciones': {
+      id: '/soluciones'
+      path: '/soluciones'
+      fullPath: '/soluciones'
+      preLoaderRoute: typeof SolucionesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/legal-chat': {
+      id: '/api/legal-chat'
+      path: '/api/legal-chat'
+      fullPath: '/api/legal-chat'
+      preLoaderRoute: typeof ApiLegalChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/portal-request': {
+      id: '/api/portal-request'
+      path: '/api/portal-request'
+      fullPath: '/api/portal-request'
+      preLoaderRoute: typeof ApiPortalRequestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/transcribe': {
+      id: '/api/transcribe'
+      path: '/api/transcribe'
+      fullPath: '/api/transcribe'
+      preLoaderRoute: typeof ApiTranscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aplicaciones/': {
+      id: '/aplicaciones/'
+      path: '/aplicaciones'
+      fullPath: '/aplicaciones/'
+      preLoaderRoute: typeof AplicacionesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aplicaciones/$slug': {
+      id: '/aplicaciones/$slug'
+      path: '/aplicaciones/$slug'
+      fullPath: '/aplicaciones/$slug'
+      preLoaderRoute: typeof AplicacionesSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AccederRoute: AccederRoute,
+  ContactoRoute: ContactoRoute,
+  EcosistemaRoute: EcosistemaRoute,
+  InteligenciaJuridicaRoute: InteligenciaJuridicaRoute,
+  LegalRoute: LegalRoute,
+  NosotrosRoute: NosotrosRoute,
+  PlanesRoute: PlanesRoute,
+  RegistroRoute: RegistroRoute,
+  SolicitarDemostracionRoute: SolicitarDemostracionRoute,
+  SolucionesRoute: SolucionesRoute,
+  ApiLegalChatRoute: ApiLegalChatRoute,
+  ApiPortalRequestRoute: ApiPortalRequestRoute,
+  ApiTranscribeRoute: ApiTranscribeRoute,
+  AplicacionesSlugRoute: AplicacionesSlugRoute,
+  AplicacionesIndexRoute: AplicacionesIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

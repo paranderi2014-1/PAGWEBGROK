@@ -3,10 +3,11 @@ import { AuthProvider } from "@/lib/auth/provider";
 import { FirebaseErrorBoundary, FirebaseProvider } from "@/lib/firebase-context";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import appCss from "../styles.css?url";
+import lxsCss from "../styles/lxs.css?url";
 
 const APP_NAME = "LexIA Paraguay";
 
-const themeBoot = `(function(){try{var t=localStorage.getItem("lexia-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();`;
+const themeBoot = `(function(){try{var t=localStorage.getItem("lexia-theme");if(t!=="light"&&t!=="dark"){t="dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();`;
 
 export const Route = createRootRoute({
   head: () => ({
@@ -27,9 +28,10 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap",
       },
       { rel: "stylesheet", href: appCss },
+      { rel: "stylesheet", href: lxsCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
       { rel: "apple-touch-icon", href: "/__grok/icon-180.png" },
     ],
