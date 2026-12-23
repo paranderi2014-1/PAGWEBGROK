@@ -201,9 +201,9 @@ export const AUDIT_FINDINGS: AuditFinding[] = [
     impact:
       "Lectura incómoda de textos largos y navegación por teclado poco clara.",
     fix:
-      "Sistema visual de pergamino y obsidiana con contraste 16:1, foco visible en todos los controles y jerarquía tipográfica consistente.",
+      "Se consolida la identidad visual negra y dorada, con tokens compartidos, jerarquía tipográfica y contornos de foco visibles.",
     proof:
-      "Contraste calculado sobre la paleta publicada y recorrido por teclado con foco visible en el menú, los filtros y los formularios.",
+      "La hoja de estilos define la paleta negra/dorada y reglas :focus-visible. La inspección visual final en escritorio y móvil sigue pendiente.",
     state: "reparado",
   },
   {
@@ -226,8 +226,8 @@ export const AUDIT_FINDINGS: AuditFinding[] = [
 
 export const AUDIT_SUMMARY = {
   reviewed: "Repositorio completo: rutas, autenticación, componentes, estilos, configuración y dependencias.",
-  alerts: "15 avisos de dependencias (3 críticos, 1 alto, 9 moderados, 2 bajos) sobre 8 paquetes.",
+  alerts: "npm audit: 0 vulnerabilidades en el árbol actual de dependencias.",
   rootCause:
-    "La configuración de Firebase estaba redactada e incompleta, y el inicio de sesión pedía permisos de Google Workspace: ninguna petición de acceso podía completarse.",
-  fixed: "9 hallazgos reparados, 1 mitigado, 2 documentados.",
+    "La configuración Firebase anterior apuntaba a otro proyecto y los valores guardados como secretos de backend no se inyectaban en el build del cliente. El inicio de sesión ya no solicita permisos de Google Workspace adicionales.",
+  fixed: "9 hallazgos reparados, 2 mitigados y 1 documentado.",
 } as const;
