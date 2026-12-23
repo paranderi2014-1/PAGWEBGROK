@@ -37,28 +37,50 @@ function Home() {
           <>
             Doce aplicaciones, dos generaciones,
             <br />
-            <span className="serif-accent">una misma disciplina.</span>
+            <span className="gold-text">una misma disciplina.</span>
           </>
         }
         lead="La operación jurídica diaria y la infraestructura empresarial del derecho, organizadas como productos independientes sobre una base común. Cada ficha informa su estado real."
-        trace={`LEX · ECOSISTEMA / ${String(APP_COUNT).padStart(2, "0")} PILARES`}
       >
         <Pillars />
         <div className="section-cta">
-          <Link to="/apps" className="btn btn-line">
+          <Link to="/apps" className="btn btn-ghost">
             Abrir el catálogo completo
           </Link>
           <span className="section-cta-note">Todas las fichas son públicas, sin registro.</span>
         </div>
       </Section>
 
-      {/* 2. Diferenciadores */}
+      {/* 2. Cifras del ecosistema */}
+      <section className="section" style={{ paddingTop: 0 }} aria-label="Cifras del ecosistema">
+        <div className="wrap">
+          <div className="stats reveal">
+            <div className="stat">
+              <strong>{String(APP_COUNT).padStart(2, "0")}</strong>
+              <span>Aplicaciones en el catálogo</span>
+            </div>
+            <div className="stat">
+              <strong>02</strong>
+              <span>Generaciones de producto</span>
+            </div>
+            <div className="stat">
+              <strong>01</strong>
+              <span>Proveedor de identidad</span>
+            </div>
+            <div className="stat">
+              <strong>00</strong>
+              <span>Enlaces simulados</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 3. Diferenciadores */}
       <Section
         id="diferenciadores"
         eyebrow="Diferenciadores"
         title="Cómo trabaja el ecosistema"
         lead="Cuatro decisiones de diseño que ordenan el resto: criterio humano, fuente verificable, privacidad por defecto y adopción modular."
-        trace="LEX · CRITERIO / 04 PRINCIPIOS"
         className="section-tint"
       >
         <div className="feature-grid">
@@ -72,13 +94,12 @@ function Home() {
         </div>
       </Section>
 
-      {/* 3. Tecnología jurídica */}
+      {/* 4. Tecnología jurídica */}
       <Section
         id="tecnologia"
         eyebrow="Inteligencia artificial"
         title="Tecnología jurídica con contención"
         lead="La promesa no es «responder todo», sino responder con la fuente a la vista y con el límite explícito de lo que una máquina puede afirmar."
-        trace="LEX · TECNOLOGÍA / RECUPERACIÓN + GENERACIÓN"
       >
         <div className="split">
           <ol className="tech-list">
@@ -94,7 +115,7 @@ function Home() {
           </ol>
           <aside className="specimen" aria-label="Muestra de trazabilidad">
             <Trace>Muestra · consulta asistida</Trace>
-            <div className="specimen-body">
+            <div>
               <p className="specimen-q">¿Cómo se computa el traslado en el proceso civil?</p>
               <p className="specimen-a">
                 El plazo se cuenta en días hábiles desde la notificación; el cómputo exacto debe
@@ -114,13 +135,12 @@ function Home() {
         </div>
       </Section>
 
-      {/* 4. Seguridad y confianza */}
+      {/* 5. Seguridad y confianza */}
       <Section
         id="confianza"
         eyebrow="Seguridad y privacidad"
         title="Transparencia antes que promesas"
         lead="El portal publica lo que puede sostener: acceso público sin registro, un único proveedor de identidad y estados honestos por producto."
-        trace="LEX · CONFIANZA / SIN CERTIFICACIONES NO VERIFICADAS"
         className="section-tint"
       >
         <div className="trust-grid">
@@ -132,70 +152,63 @@ function Home() {
           ))}
         </div>
         <div className="section-cta">
-          <Link to="/criterio" className="btn btn-line btn-sm">
+          <Link to="/criterio" className="btn btn-ghost">
             Leer el criterio jurídico
           </Link>
-          <Link to="/marco-legal" className="btn btn-line btn-sm">
+          <Link to="/marco-legal" className="btn btn-ghost">
             Marco legal y fuentes
           </Link>
         </div>
       </Section>
 
-      {/* 5. Planes */}
+      {/* 6. Planes */}
       <Section
         id="planes"
         eyebrow="Modalidades comerciales"
         title="Planes y formas de contratación"
         lead="Contratación mensual o anual, con prueba de siete días prevista para la modalidad de estudio. Sin precios publicados: se definen con el equipo comercial."
-        trace="LEX · COMERCIAL / SIN COBROS ACTIVOS"
       >
         <Plans />
       </Section>
 
-      {/* 6. Auditoría y seguridad */}
+      {/* 7. Auditoría y seguridad */}
       <Section
         id="auditoria"
         eyebrow="Auditoría y seguridad"
         title="Registro público de la reparación"
         lead="La auditoría técnica de este portal queda a la vista: causa raíz del fallo de acceso, hallazgos de seguridad y la prueba que demuestra cada reparación."
-        trace="LEX · AUDITORÍA / 12 HALLAZGOS"
         className="section-tint"
       >
         <AuditTable />
       </Section>
 
-      {/* 7. Preguntas frecuentes */}
-      <Section
-        id="preguntas"
-        eyebrow="Preguntas frecuentes"
-        title="Lo que conviene saber antes de decidir"
-        trace="LEX · FAQ / 06 RESPUESTAS"
-      >
+      {/* 8. Preguntas frecuentes */}
+      <Section id="preguntas" eyebrow="Preguntas frecuentes" title="Lo que conviene saber antes de decidir">
         <Faq />
       </Section>
 
-      {/* 8. CTA comercial */}
-      <section className="cta-band" aria-labelledby="cta-title">
+      {/* 9. CTA comercial — banda con la fotografía original */}
+      <section className="cta" aria-label="Solicitar demostración">
+        <video className="cta-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
+          <source src="/hero.mp4" type="video/mp4" />
+        </video>
+        <div className="cta-shade" />
         <div className="cta-inner">
-          <p className="eyebrow">Demostración privada</p>
-          <h2 id="cta-title">
+          <h2>
             Vea el ecosistema funcionando
             <br />
-            <span className="serif-accent">sobre su propia operación.</span>
+            <span className="gold-text">sobre su propia operación.</span>
           </h2>
-          <p className="cta-lead">
+          <p>
             Coordinamos una sesión con el equipo y revisamos qué aplicaciones necesita su estudio
             antes de cualquier contratación.
           </p>
-          <div className="cta-actions">
-            <Link to="/demo" className="btn btn-solid">
-              Solicitar demostración
-            </Link>
-            <Link to="/contacto" className="btn btn-line">
-              Escribir al equipo
-            </Link>
-          </div>
-          <p className="cta-note">{LEGAL_NOTICE}</p>
+          <Link to="/demo" className="btn btn-gold">
+            Solicitar demostración
+          </Link>
+          <p style={{ marginTop: "1.6rem", fontSize: "0.8rem", color: "rgba(248,248,248,0.55)" }}>
+            {LEGAL_NOTICE}
+          </p>
         </div>
       </section>
     </>

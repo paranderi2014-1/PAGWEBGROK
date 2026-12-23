@@ -21,7 +21,7 @@ export function AuthConfigNotice() {
         El portal funciona con normalidad; sólo el inicio de sesión queda inactivo hasta que la
         dirección cargue:
       </p>
-      <ul className="alert-list">
+      <ul>
         {missingKeys.map((key) => (
           <li key={key}>
             <code>{key}</code>
@@ -68,31 +68,31 @@ export function SignInForm() {
   }
 
   return (
-    <div className="auth-card">
+    <div className="panel">
       <AuthConfigNotice />
       <form onSubmit={onSubmit} className="form" noValidate>
-        <div className="field">
-          <label htmlFor="signin-email">Correo electrónico</label>
-          <input id="signin-email" name="email" type="email" autoComplete="email" required />
-        </div>
-        <div className="field">
-          <label htmlFor="signin-password">Contraseña</label>
+        <label>
+          <span className="meta">Correo electrónico</span>
+          <input className="field" name="email" type="email" autoComplete="email" required />
+        </label>
+        <label>
+          <span className="meta">Contraseña</span>
           <input
-            id="signin-password"
+            className="field"
             name="password"
             type="password"
             autoComplete="current-password"
             required
           />
-        </div>
+        </label>
         <ErrorBox message={localError ?? error} />
         <div className="auth-actions">
-          <button type="submit" className="btn btn-solid" disabled={busy || !configured}>
+          <button type="submit" className="btn btn-gold" disabled={busy || !configured}>
             {busy ? "Verificando…" : "Iniciar sesión"}
           </button>
           <button
             type="button"
-            className="btn btn-line"
+            className="btn btn-ghost"
             onClick={() => void onGoogle()}
             disabled={googleBusy || busy || !configured}
           >
@@ -143,50 +143,50 @@ export function SignUpForm() {
   }
 
   return (
-    <div className="auth-card">
+    <div className="panel">
       <AuthConfigNotice />
       <form onSubmit={onSubmit} className="form" noValidate>
-        <div className="field">
-          <label htmlFor="signup-nombre">Nombre y apellido</label>
-          <input id="signup-nombre" name="nombre" type="text" autoComplete="name" required />
-        </div>
-        <div className="field">
-          <label htmlFor="signup-email">Correo electrónico</label>
-          <input id="signup-email" name="email" type="email" autoComplete="email" required />
-        </div>
-        <div className="field-row">
-          <div className="field">
-            <label htmlFor="signup-password">Contraseña</label>
+        <label>
+          <span className="meta">Nombre y apellido</span>
+          <input className="field" name="nombre" type="text" autoComplete="name" required />
+        </label>
+        <label>
+          <span className="meta">Correo electrónico</span>
+          <input className="field" name="email" type="email" autoComplete="email" required />
+        </label>
+        <div className="form-row">
+          <label>
+            <span className="meta">Contraseña</span>
             <input
-              id="signup-password"
+              className="field"
               name="password"
               type="password"
               autoComplete="new-password"
               minLength={8}
               required
             />
-          </div>
-          <div className="field">
-            <label htmlFor="signup-confirmation">Repetir contraseña</label>
+          </label>
+          <label>
+            <span className="meta">Repetir contraseña</span>
             <input
-              id="signup-confirmation"
+              className="field"
               name="confirmation"
               type="password"
               autoComplete="new-password"
               minLength={8}
               required
             />
-          </div>
+          </label>
         </div>
-        <div className="field field-check">
-          <label htmlFor="signup-consent">
-            <input id="signup-consent" name="consentimiento" type="checkbox" />
+        <div className="field-check">
+          <label>
+            <input name="consentimiento" type="checkbox" />
             <span>Acepto los términos y la política de privacidad del portal.</span>
           </label>
         </div>
         <ErrorBox message={localError ?? error} />
         <div className="auth-actions">
-          <button type="submit" className="btn btn-solid" disabled={busy || !configured}>
+          <button type="submit" className="btn btn-gold" disabled={busy || !configured}>
             {busy ? "Creando cuenta…" : "Crear cuenta"}
           </button>
         </div>
@@ -215,7 +215,7 @@ export function ForgotPasswordForm() {
   }
 
   return (
-    <div className="auth-card">
+    <div className="panel">
       <AuthConfigNotice />
       {sent ? (
         <div className="alert alert-ok" role="status">
@@ -227,13 +227,13 @@ export function ForgotPasswordForm() {
         </div>
       ) : (
         <form onSubmit={onSubmit} className="form" noValidate>
-          <div className="field">
-            <label htmlFor="forgot-email">Correo electrónico</label>
-            <input id="forgot-email" name="email" type="email" autoComplete="email" required />
-          </div>
+          <label>
+            <span className="meta">Correo electrónico</span>
+            <input className="field" name="email" type="email" autoComplete="email" required />
+          </label>
           <ErrorBox message={localError ?? error} />
           <div className="auth-actions">
-            <button type="submit" className="btn btn-solid" disabled={busy || !configured}>
+            <button type="submit" className="btn btn-gold" disabled={busy || !configured}>
               {busy ? "Enviando…" : "Enviar enlace de restablecimiento"}
             </button>
           </div>
@@ -288,7 +288,7 @@ export function ResetPasswordForm() {
   }
 
   return (
-    <div className="auth-card">
+    <div className="panel">
       {!oobCode && (
         <div className="alert alert-warn" role="status">
           <strong>Falta el código del enlace.</strong>
@@ -300,7 +300,7 @@ export function ResetPasswordForm() {
       )}
 
       {oobCode && state === "idle" && (
-        <button type="button" className="btn btn-solid" onClick={() => void onVerify()}>
+        <button type="button" className="btn btn-gold" onClick={() => void onVerify()}>
           Verificar enlace
         </button>
       )}
@@ -309,20 +309,20 @@ export function ResetPasswordForm() {
 
       {state === "ready" && (
         <form onSubmit={onSubmit} className="form" noValidate>
-          <div className="field">
-            <label htmlFor="reset-password">Nueva contraseña</label>
+          <label>
+            <span className="meta">Nueva contraseña</span>
             <input
-              id="reset-password"
+              className="field"
               name="password"
               type="password"
               autoComplete="new-password"
               minLength={8}
               required
             />
-          </div>
+          </label>
           <ErrorBox message={error} />
           <div className="auth-actions">
-            <button type="submit" className="btn btn-solid">
+            <button type="submit" className="btn btn-gold">
               Guardar contraseña
             </button>
           </div>
@@ -333,7 +333,7 @@ export function ResetPasswordForm() {
         <div className="alert alert-ok" role="status">
           <strong>Contraseña actualizada.</strong>
           <p>Ya podés iniciar sesión con la nueva contraseña.</p>
-          <Link to="/login" className="btn btn-line btn-sm">
+          <Link to="/login" className="btn btn-ghost">
             Ir al acceso
           </Link>
         </div>

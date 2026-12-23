@@ -44,7 +44,7 @@ function DemoPage() {
           <>
             Ver el ecosistema
             <br />
-            <span className="serif-accent">sobre su operación.</span>
+            <span className="gold-text">sobre su operación.</span>
           </>
         }
         lead="Una sesión privada, sin costo y sin compromiso. Evaluamos juntos qué aplicaciones resuelven primero el trabajo diario de su estudio."
@@ -52,7 +52,7 @@ function DemoPage() {
         meta={<Trace>Sin contratación automática</Trace>}
       />
 
-      <Section eyebrow="Cómo funciona" title="Tres pasos, sin sorpresas" trace="LEX · DEMO / PROCESO">
+      <Section eyebrow="Cómo funciona" title="Tres pasos, sin sorpresas">
         <ol className="step-list">
           {STEPS.map((step) => (
             <li key={step.n}>
@@ -65,20 +65,20 @@ function DemoPage() {
           ))}
         </ol>
 
-        <div className="demo-grid">
-          <div className="contact-form-wrap">
+        <div className="contact-layout" style={{ marginTop: "2.2rem" }}>
+          <div className="panel">
             <h2 className="contact-title">Solicitar la demostración</h2>
             <ContactForm intent="demo" />
           </div>
-          <aside className="demo-aside">
+          <aside>
             <Trace>Antes de enviar</Trace>
-            <ul className="detail-list">
+            <ul className="detail-list" style={{ marginTop: "0.8rem" }}>
               <li>La demostración no genera ningún cobro.</li>
               <li>No se crea una cuenta automáticamente.</li>
               <li>Los datos enviados se usan sólo para coordinar la sesión.</li>
               <li>Si preferís una consulta general, usá el formulario de contacto.</li>
             </ul>
-            <Link to="/contacto" className="btn btn-line btn-sm">
+            <Link to="/contacto" className="btn btn-ghost" style={{ marginTop: "1.2rem" }}>
               Ir a contacto
             </Link>
           </aside>

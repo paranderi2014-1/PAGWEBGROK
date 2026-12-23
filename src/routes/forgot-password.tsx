@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ForgotPasswordForm } from "@/components/portal/auth-forms";
-import { Trace } from "@/components/portal/section";
+import { PageHero, Section, Trace } from "@/components/portal/section";
 import { pageHead } from "@/lib/portal/seo";
 
 export const Route = createFileRoute("/forgot-password")({
@@ -17,23 +17,35 @@ export const Route = createFileRoute("/forgot-password")({
 
 function ForgotPasswordPage() {
   return (
-    <section className="auth-page">
-      <div className="auth-page-inner">
-        <div className="auth-intro">
-          <p className="eyebrow">Recuperación</p>
-          <h1>
+    <>
+      <PageHero
+        eyebrow="Recuperación"
+        title={
+          <>
             Recuperar
             <br />
-            <span className="serif-accent">el acceso.</span>
-          </h1>
-          <p>
-            Enviamos un enlace de restablecimiento al correo registrado. Por seguridad, la respuesta
-            no confirma si una dirección existe o no.
-          </p>
-          <Trace>LEX · IDENTIDAD / RECUPERACIÓN</Trace>
+            <span className="gold-text">el acceso.</span>
+          </>
+        }
+        lead="Enviamos un enlace de restablecimiento al correo registrado. Por seguridad, la respuesta no confirma si una dirección existe o no."
+        trace="LEX · IDENTIDAD / RECUPERACIÓN"
+      />
+
+      <Section eyebrow="Contraseña" title="Restablecer el acceso">
+        <div className="auth-shell">
+          <div className="auth-intro">
+            <ul className="detail-list" style={{ marginTop: 0 }}>
+              <li>El enlace se envía al correo registrado</li>
+              <li>Tiene vigencia limitada</li>
+              <li>No confirma si la cuenta existe</li>
+            </ul>
+            <p style={{ marginTop: "1.4rem" }}>
+              <Trace>Un único proveedor de identidad · Firebase Authentication</Trace>
+            </p>
+          </div>
+          <ForgotPasswordForm />
         </div>
-        <ForgotPasswordForm />
-      </div>
-    </section>
+      </Section>
+    </>
   );
 }

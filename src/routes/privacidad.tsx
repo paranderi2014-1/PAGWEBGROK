@@ -57,14 +57,14 @@ function PrivacidadPage() {
           <>
             Política de
             <br />
-            <span className="serif-accent">privacidad.</span>
+            <span className="gold-text">privacidad.</span>
           </>
         }
         lead="Qué datos recibe el portal, para qué se usan y cómo se ejercen los derechos sobre ellos."
         trace="LEX · LEGAL / PRIVACIDAD"
       />
 
-      <Section bordered={false}>
+      <Section eyebrow="Documento" title="Política de privacidad del portal">
         <div className="notice notice-draft">
           <strong>Documento en revisión legal.</strong> Este texto es un borrador institucional y no
           sustituye la revisión de un profesional del derecho. Se publicará la versión definitiva
@@ -81,14 +81,16 @@ function PrivacidadPage() {
         </div>
 
         <div className="section-cta">
-          <Link to="/contacto" className="btn btn-line">
+          <Link to="/contacto" className="btn btn-ghost">
             Ejercer un derecho
           </Link>
-          <Link to="/terminos" className="btn btn-line">
+          <Link to="/terminos" className="btn btn-ghost">
             Ver los términos
           </Link>
         </div>
-        <Trace>LEX · LEGAL / PRIVACIDAD · BORRADOR</Trace>
+        <p style={{ marginTop: "1.6rem" }}>
+          <Trace>LEX · LEGAL / PRIVACIDAD · BORRADOR</Trace>
+        </p>
       </Section>
     </>
   );

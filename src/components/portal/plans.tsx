@@ -4,10 +4,13 @@ import { Trace } from "./section";
 
 export function Plans() {
   return (
-    <div className="plans">
+    <div>
       <div className="plan-grid">
-        {PLANS.map((plan) => (
-          <article key={plan.name} className={`plan ${plan.featured ? "is-featured" : ""}`}>
+        {PLANS.map((plan, index) => (
+          <article
+            key={plan.name}
+            className={`plan reveal reveal-d${index + 1} ${plan.featured ? "is-featured" : ""}`.trim()}
+          >
             <div className="plan-head">
               <h3>{plan.name}</h3>
               <span className="plan-modality">{plan.modality}</span>
@@ -21,7 +24,7 @@ export function Plans() {
             {plan.note && <p className="plan-note">{plan.note}</p>}
             <Link
               to={plan.featured ? "/demo" : "/contacto"}
-              className={`btn ${plan.featured ? "btn-solid" : "btn-line"} btn-sm`}
+              className={`btn ${plan.featured ? "btn-gold" : "btn-ghost"}`}
             >
               {plan.featured ? "Solicitar prueba" : "Consultar modalidad"}
             </Link>

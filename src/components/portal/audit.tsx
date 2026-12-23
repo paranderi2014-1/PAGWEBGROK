@@ -5,7 +5,6 @@ import {
   FIX_LABEL,
   type AuditFinding,
 } from "@/lib/portal/audit";
-import { useCenterHighlight } from "./effects";
 import { Trace } from "./section";
 
 /** Tabla compacta para la portada: el registro completo vive en /auditoria. */
@@ -26,7 +25,7 @@ export function AuditTable() {
         <tbody>
           {AUDIT_FINDINGS.map((finding) => (
             <tr key={finding.id}>
-              <td className="mono">{finding.id}</td>
+              <td className="ledger-id">{finding.id}</td>
               <td>{finding.area}</td>
               <td>{finding.title}</td>
               <td>
@@ -44,7 +43,7 @@ export function AuditTable() {
           <strong>{AUDIT_SUMMARY.rootCause}</strong>
         </p>
         <p>{AUDIT_SUMMARY.fixed}</p>
-        <Link to="/auditoria" className="btn btn-line btn-sm">
+        <Link to="/auditoria" className="btn btn-ghost">
           Ver el registro completo
         </Link>
       </div>
@@ -54,8 +53,6 @@ export function AuditTable() {
 
 /** Registro expandido, con causa, impacto, reparación y prueba por hallazgo. */
 export function AuditLedger() {
-  useCenterHighlight(".ledger-row");
-
   return (
     <div className="ledger">
       <div className="ledger-facts">
@@ -89,8 +86,8 @@ export function AuditLedger() {
 function LedgerRow({ finding }: { finding: AuditFinding }) {
   return (
     <li className="ledger-row">
-      <div className="ledger-row-head">
-        <span className="mono ledger-id">{finding.id}</span>
+      <div className="ledger-head">
+        <span className="ledger-id">{finding.id}</span>
         <span className={`sev sev-${finding.severity}`}>{finding.severity}</span>
         <span className="ledger-area">{finding.area}</span>
         <span className={`fix fix-${finding.state}`}>{FIX_LABEL[finding.state]}</span>

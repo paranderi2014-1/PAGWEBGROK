@@ -11,19 +11,17 @@ function errorMessage(error: unknown): string {
 
 export function AppErrorComponent({ error }: ErrorComponentProps) {
   return (
-    <main
-      className={
-        "flex min-h-screen flex-col items-center justify-center gap-3 px-6 text-center " +
-        "bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-50"
-      }
-    >
-      <span className="text-red-500" aria-hidden="true">
-        <TriangleAlert className="size-10" strokeWidth={2} />
-      </span>
-      <h1 className="text-lg font-semibold">Something went wrong</h1>
-      <p className="max-w-md text-sm break-words text-zinc-500 dark:text-zinc-400">
-        {errorMessage(error)}
-      </p>
+    <main className="notfound">
+      <div className="wrap">
+        <p className="eyebrow" style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}>
+          <TriangleAlert size={16} aria-hidden="true" />
+          Error de la aplicación
+        </p>
+        <h1>Algo falló al mostrar esta página.</h1>
+        <p className="notfound-lead" style={{ wordBreak: "break-word" }}>
+          {errorMessage(error)}
+        </p>
+      </div>
     </main>
   );
 }

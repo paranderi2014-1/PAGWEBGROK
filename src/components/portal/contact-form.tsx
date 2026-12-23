@@ -100,7 +100,7 @@ export function ContactForm({ intent }: { intent: Intent }) {
         </p>
         <button
           type="button"
-          className="btn btn-line btn-sm"
+          className="btn btn-ghost"
           onClick={() => {
             setState("idle");
             setReference(null);
@@ -114,11 +114,11 @@ export function ContactForm({ intent }: { intent: Intent }) {
 
   return (
     <form className="form" onSubmit={onSubmit} noValidate>
-      <div className="field-row">
-        <div className="field">
-          <label htmlFor={`${intent}-nombre`}>Nombre y apellido *</label>
+      <div className="form-row">
+        <label>
+          <span className="meta">Nombre y apellido *</span>
           <input
-            id={`${intent}-nombre`}
+            className="field"
             name="nombre"
             type="text"
             autoComplete="name"
@@ -131,12 +131,12 @@ export function ContactForm({ intent }: { intent: Intent }) {
               {errors.nombre}
             </p>
           )}
-        </div>
+        </label>
 
-        <div className="field">
-          <label htmlFor={`${intent}-email`}>Correo electrónico *</label>
+        <label>
+          <span className="meta">Correo electrónico *</span>
           <input
-            id={`${intent}-email`}
+            className="field"
             name="email"
             type="email"
             autoComplete="email"
@@ -149,38 +149,33 @@ export function ContactForm({ intent }: { intent: Intent }) {
               {errors.email}
             </p>
           )}
-        </div>
+        </label>
       </div>
 
-      <div className="field-row">
-        <div className="field">
-          <label htmlFor={`${intent}-organizacion`}>Estudio u organización</label>
-          <input
-            id={`${intent}-organizacion`}
-            name="organizacion"
-            type="text"
-            autoComplete="organization"
-          />
-        </div>
+      <div className="form-row">
+        <label>
+          <span className="meta">Estudio u organización</span>
+          <input className="field" name="organizacion" type="text" autoComplete="organization" />
+        </label>
 
-        <div className="field">
-          <label htmlFor={`${intent}-interes`}>Interés</label>
-          <select id={`${intent}-interes`} name="interes" defaultValue="general">
+        <label>
+          <span className="meta">Interés</span>
+          <select className="field" name="interes" defaultValue="general">
             {INTERESTS.map((option) => (
               <option key={option.value} value={option.value}>
                 {option.label}
               </option>
             ))}
           </select>
-        </div>
+        </label>
       </div>
 
-      <div className="field">
-        <label htmlFor={`${intent}-mensaje`}>
+      <label>
+        <span className="meta">
           {intent === "demo" ? "¿Qué querés evaluar en la demostración? *" : "Mensaje *"}
-        </label>
+        </span>
         <textarea
-          id={`${intent}-mensaje`}
+          className="area"
           name="mensaje"
           rows={5}
           required
@@ -192,16 +187,11 @@ export function ContactForm({ intent }: { intent: Intent }) {
             {errors.mensaje}
           </p>
         )}
-      </div>
+      </label>
 
-      <div className="field field-check">
-        <label htmlFor={`${intent}-consentimiento`}>
-          <input
-            id={`${intent}-consentimiento`}
-            name="consentimiento"
-            type="checkbox"
-            aria-invalid={Boolean(errors.consentimiento)}
-          />
+      <div className="field-check">
+        <label>
+          <input name="consentimiento" type="checkbox" aria-invalid={Boolean(errors.consentimiento)} />
           <span>
             Autorizo el tratamiento de mis datos para responder esta solicitud, conforme a la
             política de privacidad.
@@ -212,12 +202,14 @@ export function ContactForm({ intent }: { intent: Intent }) {
 
       {/* Trampa antispam: invisible para personas, completada por bots. */}
       <div className="hp-field" aria-hidden="true">
-        <label htmlFor={`${intent}-website`}>Sitio web</label>
-        <input id={`${intent}-website`} name="website" type="text" tabIndex={-1} autoComplete="off" />
+        <label>
+          Sitio web
+          <input name="website" type="text" tabIndex={-1} autoComplete="off" />
+        </label>
       </div>
 
       <div className="form-actions">
-        <button type="submit" className="btn btn-solid" disabled={state === "sending"}>
+        <button type="submit" className="btn btn-gold" disabled={state === "sending"}>
           {state === "sending" ? "Enviando…" : intent === "demo" ? "Solicitar demostración" : "Enviar mensaje"}
         </button>
         <p className="form-note">
@@ -225,7 +217,7 @@ export function ContactForm({ intent }: { intent: Intent }) {
         </p>
       </div>
 
-      <div aria-live="polite" className="form-status">
+      <div aria-live="polite">
         {state === "error" && message && <p className="alert alert-error">{message}</p>}
       </div>
     </form>

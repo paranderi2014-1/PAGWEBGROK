@@ -27,23 +27,23 @@ function ContactoPage() {
           <>
             Hablemos de su
             <br />
-            <span className="serif-accent">operación jurídica.</span>
+            <span className="gold-text">operación jurídica.</span>
           </>
         }
         lead="Cuéntenos qué necesita resolver. El equipo responde al correo indicado y coordina una demostración si corresponde."
         trace="LEX · CONTACTO / FORMULARIO OFICIAL"
       />
 
-      <Section bordered={false}>
+      <Section eyebrow="Formulario" title="Escribir al equipo">
         <div className="contact-layout">
-          <div className="contact-form-wrap">
-            <h2 className="contact-title">Escribir al equipo</h2>
+          <div className="panel">
+            <h2 className="contact-title">Solicitud de contacto</h2>
             <ContactForm intent="contacto" />
           </div>
 
-          <aside className="contact-aside" aria-label="Canales institucionales">
+          <aside aria-label="Canales institucionales">
             <Trace>Canales</Trace>
-            <div className="contact-block">
+            <div className="contact-block" style={{ marginTop: "0.8rem" }}>
               <h3>Dirección</h3>
               <p>{CONTACT.address}</p>
             </div>

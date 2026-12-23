@@ -1,16 +1,17 @@
+import { ChevronDown } from "lucide-react";
 import { FAQ } from "@/lib/portal/site";
 
-/** Preguntas frecuentes: acordeón nativo, accesible por teclado y sin JS. */
+/** Preguntas frecuentes: acordeón nativo con el componente original `.acc`. */
 export function Faq({ items = FAQ }: { items?: { q: string; a: string }[] }) {
   return (
-    <div className="faq">
+    <div>
       {items.map((item, index) => (
-        <details key={item.q} className="faq-item" open={index === 0}>
+        <details key={item.q} className="acc" open={index === 0}>
           <summary>
-            <span className="faq-q">{item.q}</span>
-            <span className="faq-icon" aria-hidden="true" />
+            {item.q}
+            <ChevronDown size={18} strokeWidth={1.8} aria-hidden="true" />
           </summary>
-          <div className="faq-a">
+          <div className="acc-body">
             <p>{item.a}</p>
           </div>
         </details>

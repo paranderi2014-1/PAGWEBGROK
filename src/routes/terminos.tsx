@@ -57,14 +57,14 @@ function TerminosPage() {
           <>
             Términos
             <br />
-            <span className="serif-accent">de uso.</span>
+            <span className="gold-text">de uso.</span>
           </>
         }
         lead="Condiciones de uso del portal institucional y naturaleza del contenido publicado."
         trace="LEX · LEGAL / TÉRMINOS"
       />
 
-      <Section bordered={false}>
+      <Section eyebrow="Documento" title="Términos de uso del portal">
         <div className="notice notice-draft">
           <strong>Documento en revisión legal.</strong> Este texto es un borrador institucional y no
           sustituye la revisión de un profesional del derecho. Se publicará la versión definitiva
@@ -81,14 +81,16 @@ function TerminosPage() {
         </div>
 
         <div className="section-cta">
-          <Link to="/privacidad" className="btn btn-line">
+          <Link to="/privacidad" className="btn btn-ghost">
             Política de privacidad
           </Link>
-          <Link to="/contacto" className="btn btn-line">
+          <Link to="/contacto" className="btn btn-ghost">
             Consultar los términos
           </Link>
         </div>
-        <Trace>LEX · LEGAL / TÉRMINOS · BORRADOR</Trace>
+        <p style={{ marginTop: "1.6rem" }}>
+          <Trace>LEX · LEGAL / TÉRMINOS · BORRADOR</Trace>
+        </p>
       </Section>
     </>
   );

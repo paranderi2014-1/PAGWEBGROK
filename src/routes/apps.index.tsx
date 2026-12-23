@@ -27,40 +27,42 @@ function AppsPage() {
           <>
             Las doce aplicaciones
             <br />
-            <span className="serif-accent">del ecosistema LXS.</span>
+            <span className="gold-text">del ecosistema LXS.</span>
           </>
         }
         lead={`${APP_COUNT} productos independientes, agrupados en dos generaciones. Cada ficha informa su estado real y su vía de acceso; no hay enlaces simulados.`}
         trace="LEX · CATÁLOGO / DOS GENERACIONES"
         meta={
-          <div className="page-hero-meta">
+          <>
             <span>Generación I · 01–06</span>
             <span>Generación II · 07–12</span>
-          </div>
+          </>
         }
       />
 
-      <Section bordered={false}>
+      <Section eyebrow="Catálogo completo" title="Todas las fichas, sin registro">
         <Catalog />
       </Section>
 
-      <section className="cta-band is-compact" aria-labelledby="apps-cta">
+      <section className="cta-band" aria-labelledby="apps-cta">
         <div className="cta-inner">
           <p className="eyebrow">Siguiente paso</p>
           <h2 id="apps-cta">
             ¿No sabe qué aplicación necesita?
             <br />
-            <span className="serif-accent">Empecemos por la operación.</span>
+            <span className="gold-text">Empecemos por la operación.</span>
           </h2>
           <div className="cta-actions">
-            <Link to="/demo" className="btn btn-solid">
+            <Link to="/demo" className="btn btn-gold">
               Solicitar demostración
             </Link>
-            <Link to="/plataforma" className="btn btn-line">
+            <Link to="/plataforma" className="btn btn-ghost">
               Ver la arquitectura
             </Link>
           </div>
-          <Trace>LEX · CATÁLOGO / CIERRE</Trace>
+          <p className="cta-note">
+            <Trace>LEX · CATÁLOGO / CIERRE</Trace>
+          </p>
         </div>
       </section>
     </>

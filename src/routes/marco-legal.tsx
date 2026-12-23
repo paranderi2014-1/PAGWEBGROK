@@ -55,7 +55,7 @@ function MarcoLegalPage() {
           <>
             Fuentes oficiales,
             <br />
-            <span className="serif-accent">procedencia visible.</span>
+            <span className="gold-text">procedencia visible.</span>
           </>
         }
         lead="El ecosistema se construye alrededor de fuentes oficiales paraguayas. Esta página explica qué se prioriza, cómo se conserva la procedencia y qué está efectivamente disponible hoy."
@@ -67,7 +67,6 @@ function MarcoLegalPage() {
         eyebrow="Fuentes"
         title="Qué se prioriza"
         lead="Cuando se incorporan contenidos jurídicos, la prioridad es la fuente oficial. La disponibilidad concreta de cada corpus se informa en la ficha del producto que lo utiliza."
-        trace="LEX · MARCO LEGAL / 04 FUENTES"
       >
         <div className="source-grid">
           {SOURCES.map((source) => (
@@ -83,7 +82,6 @@ function MarcoLegalPage() {
       <Section
         eyebrow="Trazabilidad"
         title="Qué acompaña a cada referencia"
-        trace="LEX · MARCO LEGAL / TRAZABILIDAD"
         className="section-tint"
       >
         <ul className="detail-list is-wide">
@@ -106,7 +104,7 @@ function MarcoLegalPage() {
         </div>
       </Section>
 
-      <Section eyebrow="Aviso" title="Naturaleza del contenido" trace="LEX · MARCO LEGAL / AVISO">
+      <Section eyebrow="Aviso" title="Naturaleza del contenido">
         <p className="prose">
           El contenido de este portal es informativo e institucional. No constituye asesoramiento
           jurídico, no reemplaza la consulta con un profesional matriculado y no crea relación
@@ -114,10 +112,10 @@ function MarcoLegalPage() {
           siempre en la fuente oficial vigente.
         </p>
         <div className="section-cta">
-          <Link to="/criterio" className="btn btn-line">
+          <Link to="/criterio" className="btn btn-ghost">
             Criterio jurídico
           </Link>
-          <Link to="/privacidad" className="btn btn-line">
+          <Link to="/privacidad" className="btn btn-ghost">
             Política de privacidad
           </Link>
         </div>

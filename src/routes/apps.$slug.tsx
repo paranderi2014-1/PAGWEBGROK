@@ -1,4 +1,3 @@
-import type { CSSProperties } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { Section, Trace } from "@/components/portal/section";
 import { JsonLd, useReveal } from "@/components/portal/effects";
@@ -44,10 +43,7 @@ function AppDetail({ app }: { app: AppEntry }) {
   const related = relatedApps(app);
 
   return (
-    <article
-      className="app-detail"
-      style={{ "--accent": app.accent, "--accent-ink": app.ink } as CSSProperties}
-    >
+    <article>
       <JsonLd
         data={appJsonLd({
           name: app.name,
@@ -57,61 +53,51 @@ function AppDetail({ app }: { app: AppEntry }) {
         })}
       />
 
-      <header className="app-hero">
-        <div className="app-hero-lines" aria-hidden="true" />
-        <div className="app-hero-inner">
+      <header className="page-head">
+        <div className="wrap page-head-inner">
           <p className="eyebrow">
             Pilar {String(app.n).padStart(2, "0")} · {GENERATION_LABEL[app.generation]}
           </p>
-          <div className="app-hero-title">
-            <span className="app-hero-glyph" aria-hidden="true">
-              {app.glyph}
+          <h1>
+            {app.name}
+            <br />
+            <span className="gold-text">{app.role}.</span>
+          </h1>
+          <p className="lede">{app.tagline}</p>
+          <div className="page-head-meta">
+            <span className="app-status" data-status={app.status}>
+              {STATUS_LABEL[app.status]}
             </span>
-            <div>
-              <h1>{app.name}</h1>
-              <p className="app-hero-role">{app.role}</p>
-            </div>
-          </div>
-          <p className="app-hero-tagline">{app.tagline}</p>
-          <div className="app-hero-actions">
-            <span className={`status status-${app.status}`}>{STATUS_LABEL[app.status]}</span>
             {app.url ? (
-              <a className="btn btn-solid" href={app.url} rel="noopener noreferrer" target="_blank">
+              <a className="btn btn-gold" href={app.url} rel="noopener noreferrer" target="_blank">
                 Abrir aplicación
               </a>
             ) : (
-              <Link to="/demo" className="btn btn-solid">
+              <Link to="/demo" className="btn btn-gold">
                 Solicitar información
               </Link>
             )}
-            <Link to="/apps" className="btn btn-line">
+            <Link to="/apps" className="btn btn-ghost">
               Volver al catálogo
             </Link>
           </div>
-          <div className="app-hero-foot">
+          <p style={{ marginTop: "1.2rem" }}>
             <Trace>LEX · PILAR {String(app.n).padStart(2, "0")} / 12</Trace>
-            <Trace>Identidad {app.name.toUpperCase()}</Trace>
-          </div>
+          </p>
         </div>
       </header>
 
-      <Section
-        eyebrow="El problema"
-        title="Qué resuelve"
-        lead={app.problem}
-        trace={`LEX · ${app.glyph} / DIAGNÓSTICO`}
-      >
+      <Section eyebrow="El problema" title="Qué resuelve" lead={app.problem}>
         <p className="prose">{app.description}</p>
       </Section>
 
       <Section
         eyebrow="Alcance"
         title="Funcionalidades, público y beneficios"
-        trace={`LEX · ${app.glyph} / ALCANCE`}
         className="section-tint"
       >
-        <div className="detail-grid">
-          <div className="detail-col">
+        <div className="app-facts">
+          <div>
             <h3>Funcionalidades</h3>
             <ul className="detail-list">
               {app.features.map((feature) => (
@@ -119,7 +105,7 @@ function AppDetail({ app }: { app: AppEntry }) {
               ))}
             </ul>
           </div>
-          <div className="detail-col">
+          <div>
             <h3>Público objetivo</h3>
             <ul className="detail-list">
               {app.audience.map((item) => (
@@ -127,7 +113,7 @@ function AppDetail({ app }: { app: AppEntry }) {
               ))}
             </ul>
           </div>
-          <div className="detail-col">
+          <div>
             <h3>Beneficios</h3>
             <ul className="detail-list">
               {app.benefits.map((item) => (
@@ -138,28 +124,26 @@ function AppDetail({ app }: { app: AppEntry }) {
         </div>
       </Section>
 
-      <Section
-        eyebrow="Estado real"
-        title="Situación del producto"
-        trace={`LEX · ${app.glyph} / ESTADO`}
-      >
-        <div className="status-panel">
-          <div>
-            <span className={`status status-${app.status}`}>{STATUS_LABEL[app.status]}</span>
-            <p>{app.statusNote}</p>
-          </div>
-          <div className="status-panel-actions">
-            <Link to="/demo" className="btn btn-solid btn-sm">
+      <Section eyebrow="Estado real" title="Situación del producto">
+        <div className="panel">
+          <span className="app-status" data-status={app.status}>
+            {STATUS_LABEL[app.status]}
+          </span>
+          <p style={{ marginTop: "0.8rem" }}>{app.statusNote}</p>
+          <div className="section-cta">
+            <Link to="/demo" className="btn btn-gold">
               Solicitar información
             </Link>
-            <Link to="/contacto" className="btn btn-line btn-sm">
+            <Link to="/contacto" className="btn btn-ghost">
               Escribir al equipo
             </Link>
           </div>
         </div>
 
-        <div className="related">
-          <h3>Otras aplicaciones del ecosistema</h3>
+        <div style={{ marginTop: "2.2rem" }}>
+          <h3 style={{ fontFamily: "var(--font-display)", fontWeight: 600, fontSize: "1.3rem" }}>
+            Otras aplicaciones del ecosistema
+          </h3>
           <ul className="related-list">
             {related.map((item) => (
               <li key={item.slug}>

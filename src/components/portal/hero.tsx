@@ -1,130 +1,87 @@
-import { useEffect, useRef } from "react";
+import { useRef, type MouseEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { APPS } from "@/lib/portal/apps";
-import { Trace } from "./section";
+import { ArrowUpRight } from "lucide-react";
 
 /**
- * "The Sentinel Entry": entrada a sangre con la declaración de misión a la
- * izquierda y el medidor de integridad técnica a la derecha.
- *
- * El paralaje mueve la textura de pergamino más despacio que el texto. Se
- * desactiva con `prefers-reduced-motion`.
+ * Hero original del repositorio (fotografía arquitectónica en video, degradado
+ * dorado y paralaje suave) con el contenido del ecosistema de doce aplicaciones.
  */
 export function Hero() {
   const ref = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  function onMove(e: MouseEvent<HTMLElement>) {
+    const el = ref.current;
+    if (!el || window.matchMedia("(pointer: coarse)").matches) return;
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5;
+    const y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.setProperty("--px", x.toFixed(4));
+    el.style.setProperty("--py", y.toFixed(4));
+    el.style.setProperty("--sx", `${((x + 0.5) * 100).toFixed(1)}%`);
+    el.style.setProperty("--sy", `${((y + 0.5) * 100).toFixed(1)}%`);
+  }
 
-    let frame = 0;
-    const paint = () => {
-      frame = 0;
-      node.style.setProperty("--parallax", `${Math.min(window.scrollY, 900) * 0.08}px`);
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(paint);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
-  }, []);
+  function onLeave() {
+    const el = ref.current;
+    if (!el) return;
+    el.style.setProperty("--px", "0");
+    el.style.setProperty("--py", "0");
+    el.style.setProperty("--sx", "50%");
+    el.style.setProperty("--sy", "36%");
+  }
 
   return (
-    <section id="entrada" className="hero" ref={ref}>
-      <div className="hero-plate" aria-hidden="true" />
-      <div className="hero-lines" aria-hidden="true" />
+    <section id="top" className="hero" ref={ref} onMouseMove={onMove} onMouseLeave={onLeave}>
+      <video className="hero-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
+        <source src="/hero.mp4" type="video/mp4" />
+      </video>
+      <div className="hero-shade" />
+      <div className="hero-spot" />
+      <div className="hero-grid" aria-hidden="true" />
 
-      <div className="hero-inner">
-        <div className="hero-copy">
-          <p className="eyebrow hero-eyebrow">
-            Ecosistema LegalTech · Paraguay · {new Date().getFullYear()}
-          </p>
-          <h1 className="hero-title">
-            <span>El ecosistema</span>
-            <span className="hero-title-accent">LegalTech</span>
-            <span>del Paraguay</span>
-          </h1>
-          <p className="hero-lead">
-            Doce aplicaciones para la operación jurídica y la infraestructura empresarial del
-            derecho. Investigación con fuentes citadas, expedientes, contratos y compliance, con
-            criterio humano al final de cada resultado.
-          </p>
-          <div className="hero-actions">
-            <Link to="/apps" className="btn btn-solid">
-              Explorar las doce aplicaciones
-            </Link>
-            <Link to="/demo" className="btn btn-line">
-              Solicitar demostración
-            </Link>
-          </div>
-          <p className="hero-note">
-            Portal público. La navegación no requiere registro; el acceso es una acción secundaria.
-          </p>
+      <div className="hero-copy">
+        <div className="kicker">
+          <i />
+          Tecnología jurídica premium · Paraguay
         </div>
-
-        <aside className="hero-aside" aria-label="Integridad técnica del portal">
-          <IntegrityGauge />
-          <div className="hero-aside-foot">
-            <Trace>Auditoría 2026 · causa raíz resuelta</Trace>
-            <Trace>Sin enlaces simulados</Trace>
-          </div>
-        </aside>
+        <h1>
+          <span className="hero-line">El ecosistema</span>
+          <span className="film-gradient">LegalTech</span>
+          <span className="hero-place">del Paraguay</span>
+        </h1>
+        <p className="hero-lead">
+          Doce aplicaciones para la operación jurídica y la infraestructura empresarial del derecho.
+          Investigación con fuentes citadas, expedientes, contratos y compliance, con criterio humano
+          al final de cada resultado.
+        </p>
+        <div className="hero-actions">
+          <Link to="/apps" className="btn btn-gold">
+            Explorar las doce aplicaciones
+            <ArrowUpRight size={18} />
+          </Link>
+          <Link to="/demo" className="btn btn-ghost">
+            Solicitar demostración
+          </Link>
+        </div>
       </div>
 
-      <div className="hero-strip">
-        <span>{APPS.length} aplicaciones publicadas</span>
-        <span>Generación I · 01–06</span>
-        <span>Generación II · 07–12</span>
-        <span>Fuentes oficiales citadas</span>
+      <div className="spatial">
+        <Link to="/apps" className="visor visor-a">
+          <span>Catálogo</span>
+          <strong>12 aplicaciones</strong>
+          <p>Dos generaciones: operación jurídica diaria e infraestructura empresarial del derecho.</p>
+        </Link>
+        <Link to="/plataforma" className="visor visor-b">
+          <span>Identidad</span>
+          <strong>Un solo proveedor</strong>
+          <p>Acceso con Firebase. La navegación por el portal no requiere iniciar sesión.</p>
+        </Link>
+        <Link to="/criterio" className="visor visor-c">
+          <span>Criterio</span>
+          <strong>Revisión humana</strong>
+          <p>Cada resultado es orientativo y se contrasta en la fuente oficial. Nada es un dictamen.</p>
+        </Link>
       </div>
     </section>
-  );
-}
-
-/** Medidor de integridad: los doce pilares y los tres hechos auditados. */
-export function IntegrityGauge() {
-  const total = APPS.length;
-  const radius = 78;
-  const circumference = 2 * Math.PI * radius;
-  const ratio = 1;
-
-  const facts = [
-    { label: "Pilares publicados", value: `${total}/${total}` },
-    { label: "Proveedores de identidad", value: "1" },
-    { label: "Botones decorativos", value: "0" },
-  ];
-
-  return (
-    <div className="gauge">
-      <div className="gauge-ring">
-        <svg viewBox="0 0 200 200" role="img" aria-label={`${total} de ${total} pilares publicados`}>
-          <circle className="gauge-track" cx="100" cy="100" r={radius} />
-          <circle
-            className="gauge-value"
-            cx="100"
-            cy="100"
-            r={radius}
-            strokeDasharray={`${circumference * ratio} ${circumference}`}
-          />
-        </svg>
-        <div className="gauge-center">
-          <strong>{total}</strong>
-          <span>pilares</span>
-        </div>
-      </div>
-      <p className="gauge-caption">Integridad técnica del portal</p>
-      <ul className="gauge-facts">
-        {facts.map((fact) => (
-          <li key={fact.label}>
-            <span>{fact.label}</span>
-            <strong>{fact.value}</strong>
-          </li>
-        ))}
-      </ul>
-    </div>
   );
 }

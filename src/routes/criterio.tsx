@@ -74,7 +74,7 @@ function CriterioPage() {
           <>
             Inteligencia artificial
             <br />
-            <span className="serif-accent">con criterio jurídico.</span>
+            <span className="gold-text">con criterio jurídico.</span>
           </>
         }
         lead="El ecosistema asiste el trabajo profesional, no lo reemplaza. Estos cinco principios ordenan cómo se construye cada producto y qué se le promete al usuario."
@@ -82,11 +82,7 @@ function CriterioPage() {
         meta={<Trace>Uso responsable · revisión humana obligatoria</Trace>}
       />
 
-      <Section
-        eyebrow="Principios"
-        title="Reglas que no se negocian"
-        trace="LEX · CRITERIO / PRINCIPIOS"
-      >
+      <Section eyebrow="Principios" title="Reglas que no se negocian">
         <ol className="principle-list">
           {PRINCIPLES.map((principle) => (
             <li key={principle.n}>
@@ -103,7 +99,6 @@ function CriterioPage() {
       <Section
         eyebrow="Alcance"
         title="Qué puede y qué no puede hacer el sistema"
-        trace="LEX · CRITERIO / LÍMITES"
         className="section-tint"
       >
         <div className="boundary-grid">
@@ -127,10 +122,10 @@ function CriterioPage() {
         </div>
 
         <div className="section-cta">
-          <Link to="/marco-legal" className="btn btn-line">
+          <Link to="/marco-legal" className="btn btn-ghost">
             Marco legal y fuentes
           </Link>
-          <Link to="/contacto" className="btn btn-line">
+          <Link to="/contacto" className="btn btn-ghost">
             Consultar el criterio
           </Link>
         </div>

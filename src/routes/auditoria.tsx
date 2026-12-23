@@ -26,20 +26,20 @@ function AuditoriaPage() {
           <>
             El registro,
             <br />
-            <span className="serif-accent">a la vista.</span>
+            <span className="gold-text">a la vista.</span>
           </>
         }
         lead="Doce hallazgos documentados con su causa, impacto, reparación y la prueba que la demuestra. La transparencia técnica es parte del producto, no un anexo."
         trace="LEX · AUDITORÍA / 12 HALLAZGOS"
         meta={
-          <div className="page-hero-meta">
+          <>
             <span>Severidad: 5 críticos · 3 altos · 3 medios · 1 bajo</span>
             <span>Estado: 9 reparados · 1 mitigado · 2 documentados</span>
-          </div>
+          </>
         }
       />
 
-      <Section bordered={false}>
+      <Section eyebrow="Registro" title="Hallazgos, reparaciones y pruebas">
         <AuditLedger />
         <div className="notice">
           <strong>Alcance.</strong> Esta auditoría cubre el código de este repositorio y su entorno de
@@ -47,14 +47,16 @@ function AuditoriaPage() {
           ni servicios externos que el propietario deba habilitar.
         </div>
         <div className="section-cta">
-          <Link to="/contacto" className="btn btn-line">
+          <Link to="/contacto" className="btn btn-ghost">
             Consultar el informe
           </Link>
-          <Link to="/criterio" className="btn btn-line">
+          <Link to="/criterio" className="btn btn-ghost">
             Criterio jurídico
           </Link>
         </div>
-        <Trace>LEX · AUDITORÍA / FIN DEL REGISTRO</Trace>
+        <p style={{ marginTop: "1.6rem" }}>
+          <Trace>LEX · AUDITORÍA / FIN DEL REGISTRO</Trace>
+        </p>
       </Section>
     </>
   );

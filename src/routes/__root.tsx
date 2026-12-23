@@ -3,10 +3,13 @@ import { FirebaseErrorBoundary } from "@/lib/firebase-context";
 import { FirebaseAuthProvider } from "@/lib/auth/firebase-auth";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
 import { Footer, Header } from "@/components/portal/chrome";
-import { CursorJustice } from "@/components/portal/effects";
 import appCss from "../styles.css?url";
 
 const APP_NAME = "LexIA Paraguay";
+
+// La identidad del portal es negra y dorada: el tema oscuro es el predeterminado
+// y el claro sólo se aplica si la persona lo eligió con el conmutador.
+const themeBoot = `(function(){try{var t=localStorage.getItem("lexia-theme");if(t!=="light"&&t!=="dark"){t="dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();`;
 
 export const Route = createRootRoute({
   head: () => ({
@@ -19,8 +22,7 @@ export const Route = createRootRoute({
         content:
           "LexIA Paraguay — portal institucional del ecosistema LegalTech paraguayo: doce aplicaciones para la operación jurídica y la infraestructura empresarial del derecho.",
       },
-      { name: "theme-color", content: "#F9F8F6" },
-      { name: "color-scheme", content: "light" },
+      { name: "theme-color", content: "#050505" },
       { name: "author", content: "LexIA Paraguay" },
     ],
     links: [
@@ -29,7 +31,7 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap",
       },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
@@ -37,9 +39,10 @@ export const Route = createRootRoute({
     ],
   }),
   component: () => (
-    <html lang="es" suppressHydrationWarning>
+    <html lang="es" data-theme="dark" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
       </head>
       <body>
         <PreviewHostBridge />
@@ -53,7 +56,6 @@ export const Route = createRootRoute({
               <Outlet />
             </main>
             <Footer />
-            <CursorJustice />
           </FirebaseErrorBoundary>
         </FirebaseAuthProvider>
         <Scripts />

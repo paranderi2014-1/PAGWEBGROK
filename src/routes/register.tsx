@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { SignUpForm } from "@/components/portal/auth-forms";
-import { Trace } from "@/components/portal/section";
+import { PageHero, Section, Trace } from "@/components/portal/section";
 import { pageHead } from "@/lib/portal/seo";
 
 export const Route = createFileRoute("/register")({
@@ -17,28 +17,35 @@ export const Route = createFileRoute("/register")({
 
 function RegisterPage() {
   return (
-    <section className="auth-page">
-      <div className="auth-page-inner">
-        <div className="auth-intro">
-          <p className="eyebrow">Crear cuenta</p>
-          <h1>
+    <>
+      <PageHero
+        eyebrow="Crear cuenta"
+        title={
+          <>
             Abrir una cuenta
             <br />
-            <span className="serif-accent">en el ecosistema.</span>
-          </h1>
-          <p>
-            La cuenta habilita el acceso a las áreas privadas de los productos contratados. No es
-            necesaria para consultar el portal.
-          </p>
-          <ul className="detail-list">
-            <li>Contraseña de al menos 8 caracteres</li>
-            <li>Consentimiento de términos y privacidad</li>
-            <li>Sin cobros ni contratación automática</li>
-          </ul>
-          <Trace>LEX · IDENTIDAD / ALTA</Trace>
+            <span className="gold-text">en el ecosistema.</span>
+          </>
+        }
+        lead="La cuenta habilita el acceso a las áreas privadas de los productos contratados. No es necesaria para consultar el portal."
+        trace="LEX · IDENTIDAD / ALTA"
+      />
+
+      <Section eyebrow="Cuenta" title="Alta de cuenta">
+        <div className="auth-shell">
+          <div className="auth-intro">
+            <ul className="detail-list" style={{ marginTop: 0 }}>
+              <li>Contraseña de al menos 8 caracteres</li>
+              <li>Consentimiento de términos y privacidad</li>
+              <li>Sin cobros ni contratación automática</li>
+            </ul>
+            <p style={{ marginTop: "1.4rem" }}>
+              <Trace>Un único proveedor de identidad · Firebase Authentication</Trace>
+            </p>
+          </div>
+          <SignUpForm />
         </div>
-        <SignUpForm />
-      </div>
-    </section>
+      </Section>
+    </>
   );
 }

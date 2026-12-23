@@ -54,17 +54,17 @@ function PlataformaPage() {
           <>
             Una arquitectura sobria
             <br />
-            <span className="serif-accent">para una operación seria.</span>
+            <span className="gold-text">para una operación seria.</span>
           </>
         }
         lead="El ecosistema se ordena en capas con responsabilidades separadas. El portal presenta; las aplicaciones operan; los servicios compartidos sólo existen donde hay una necesidad demostrada."
         trace="LEX · PLATAFORMA / 05 CAPAS"
         meta={
-          <div className="page-hero-meta">
+          <>
             <span>{APP_COUNT} aplicaciones</span>
             <span>1 proveedor de identidad</span>
             <span>0 tableros en la portada</span>
-          </div>
+          </>
         }
       />
 
@@ -72,7 +72,6 @@ function PlataformaPage() {
         eyebrow="Capas"
         title="Qué hace cada parte"
         lead="Cada capa puede evolucionar sin arrastrar a las demás. Esa separación es lo que permite adoptar una aplicación sin migrar toda la operación."
-        trace="LEX · PLATAFORMA / RESPONSABILIDADES"
       >
         <ol className="layer-list">
           {LAYERS.map((layer) => (
@@ -90,7 +89,6 @@ function PlataformaPage() {
       <Section
         eyebrow="Límites explícitos"
         title="Lo que este portal no es"
-        trace="LEX · PLATAFORMA / LÍMITES"
         className="section-tint"
       >
         <div className="limits">
@@ -117,14 +115,16 @@ function PlataformaPage() {
           </div>
         </div>
         <div className="section-cta">
-          <Link to="/apps" className="btn btn-line">
+          <Link to="/apps" className="btn btn-ghost">
             Ver las doce aplicaciones
           </Link>
-          <Link to="/criterio" className="btn btn-line">
+          <Link to="/criterio" className="btn btn-ghost">
             Leer el criterio jurídico
           </Link>
         </div>
-        <Trace>LEX · PLATAFORMA / CIERRE</Trace>
+        <p style={{ marginTop: "1.6rem" }}>
+          <Trace>LEX · PLATAFORMA / CIERRE</Trace>
+        </p>
       </Section>
     </>
   );

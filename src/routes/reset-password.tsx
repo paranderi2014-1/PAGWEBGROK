@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ResetPasswordForm } from "@/components/portal/auth-forms";
-import { Trace } from "@/components/portal/section";
+import { PageHero, Section, Trace } from "@/components/portal/section";
 import { pageHead } from "@/lib/portal/seo";
 
 export const Route = createFileRoute("/reset-password")({
@@ -17,23 +17,35 @@ export const Route = createFileRoute("/reset-password")({
 
 function ResetPasswordPage() {
   return (
-    <section className="auth-page">
-      <div className="auth-page-inner">
-        <div className="auth-intro">
-          <p className="eyebrow">Nueva contraseña</p>
-          <h1>
+    <>
+      <PageHero
+        eyebrow="Nueva contraseña"
+        title={
+          <>
             Definir
             <br />
-            <span className="serif-accent">la nueva clave.</span>
-          </h1>
-          <p>
-            El enlace de restablecimiento llega por correo y tiene vigencia limitada. Si expiró,
-            solicitá uno nuevo desde «Olvidé mi contraseña».
-          </p>
-          <Trace>LEX · IDENTIDAD / RESTABLECIMIENTO</Trace>
+            <span className="gold-text">la nueva clave.</span>
+          </>
+        }
+        lead="El enlace de restablecimiento llega por correo y tiene vigencia limitada. Si expiró, solicitá uno nuevo desde «Olvidé mi contraseña»."
+        trace="LEX · IDENTIDAD / RESTABLECIMIENTO"
+      />
+
+      <Section eyebrow="Contraseña" title="Definir la nueva contraseña">
+        <div className="auth-shell">
+          <div className="auth-intro">
+            <ul className="detail-list" style={{ marginTop: 0 }}>
+              <li>Mínimo de 8 caracteres</li>
+              <li>El enlace se verifica antes de guardar</li>
+              <li>Después podés iniciar sesión con la nueva clave</li>
+            </ul>
+            <p style={{ marginTop: "1.4rem" }}>
+              <Trace>Un único proveedor de identidad · Firebase Authentication</Trace>
+            </p>
+          </div>
+          <ResetPasswordForm />
         </div>
-        <ResetPasswordForm />
-      </div>
-    </section>
+      </Section>
+    </>
   );
 }
