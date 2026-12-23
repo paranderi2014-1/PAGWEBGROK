@@ -34,17 +34,17 @@ export const AUDIT_FINDINGS: AuditFinding[] = [
     id: "A-01",
     severity: "crítico",
     area: "Autenticación",
-    title: "Configuración de Firebase inválida: causa raíz del fallo de acceso",
+    title: "Configuración de Firebase pendiente de vinculación al proyecto oficial",
     file: "firebase-applet-config.json · src/lib/firebase.ts",
     cause:
-      "La configuración comprometida tiene apiKey redactada (\"******\") y apunta al proyecto gen-lang-client-0435515630, no al proyecto declarado pagina-web-oficial-12apps. Firebase Auth rechaza toda petición con api-key-not-valid.",
+      "La configuración anterior apuntaba al proyecto gen-lang-client-0435515630 y no al proyecto oficial pagina-web-oficial-12apps. Las variables VITE_FIREBASE_* guardadas como secretos de backend no llegan al entorno de compilación del cliente.",
     impact:
-      "Ningún acceso podía completarse: correo/contraseña y Google fallaban siempre, y el error no se mostraba en pantalla.",
+      "El portal no puede completar el acceso hasta recibir la configuración pública del proyecto correcto en el build.",
     fix:
-      "La configuración pasa a variables de entorno (VITE_FIREBASE_*) con validación explícita y estado «acceso en configuración» cuando faltan claves, en lugar de un intento silencioso.",
+      "Se retiró el uso de la configuración Firebase antigua, se centralizó la lectura de VITE_FIREBASE_* y se añadió validación explícita. Si faltan valores, el acceso queda desactivado con un aviso claro, sin bloquear el portal.",
     proof:
-      "Con la configuración anterior, el intento de acceso devuelve api-key-not-valid. Con el cambio, la interfaz informa el estado de configuración sin bloquear la navegación.",
-    state: "reparado",
+      "La interfaz identifica las variables faltantes y la navegación pública sigue disponible. La autenticación real con correo y Google queda pendiente de inyectar la configuración correcta y probarla.",
+    state: "mitigado",
   },
   {
     id: "A-02",
