@@ -1,45 +1,56 @@
 import { getApps, initializeApp } from "firebase/app";
 import { getAuth, GoogleAuthProvider } from "firebase/auth";
-import { doc, getDocFromServer, getFirestore } from "firebase/firestore";
-import firebaseConfig from "../../firebase-applet-config.json";
+import { getFirestore } from "firebase/firestore";
+import { firebaseConfig } from "@/lib/firebase-config";
 
-const app = getApps().find((a) => a.name === "[DEFAULT]") ?? initializeApp(firebaseConfig);
+/**
+ * Inicialización única de Firebase.
+ *
+ * La configuración viene del entorno (`src/lib/firebase-config.ts`). Cuando no
+ * hay claves válidas se inicializa con marcadores inertes para que el árbol de
+ * módulos cargue y el portal siga siendo público; ninguna pantalla intenta
+ * autenticar hasta que `firebaseConfigured` sea verdadero.
+ */
+const appConfig = {
+  apiKey: firebaseConfig.apiKey || "unconfigured",
+  authDomain: firebaseConfig.authDomain || "unconfigured.invalid",
+  projectId: firebaseConfig.projectId || "unconfigured",
+  appId: firebaseConfig.appId || "unconfigured",
+  storageBucket: firebaseConfig.storageBucket || undefined,
+  messagingSenderId: firebaseConfig.messagingSenderId || undefined,
+};
 
+const app = getApps().find((candidate) => candidate.name === "[DEFAULT]") ?? initializeApp(appConfig);
+
+/**
+ * Scopes de Google Workspace para los flujos de producto que lo requieren.
+ * NO se adjuntan al inicio de sesión del portal: mezclar identidad con permisos
+ * de Drive/Calendar era parte del fallo de acceso (hallazgo A-02).
+ */
 export const GOOGLE_WORKSPACE_SCOPES = [
   "https://www.googleapis.com/auth/documents",
-  "https://www.googleapis.com/auth/documents.readonly",
   "https://www.googleapis.com/auth/drive",
   "https://www.googleapis.com/auth/drive.file",
-  "https://www.googleapis.com/auth/drive.readonly",
   "https://www.googleapis.com/auth/calendar",
-  "https://www.googleapis.com/auth/calendar.acls",
-  "https://www.googleapis.com/auth/calendar.acls.readonly",
-  "https://www.googleapis.com/auth/calendar.app.created",
-  "https://www.googleapis.com/auth/calendar.calendarlist",
-  "https://www.googleapis.com/auth/calendar.calendarlist.readonly",
-  "https://www.googleapis.com/auth/calendar.calendars",
-  "https://www.googleapis.com/auth/calendar.calendars.readonly",
   "https://www.googleapis.com/auth/calendar.events",
-  "https://www.googleapis.com/auth/calendar.events.freebusy",
-  "https://www.googleapis.com/auth/calendar.events.owned",
-  "https://www.googleapis.com/auth/calendar.events.owned.readonly",
-  "https://www.googleapis.com/auth/calendar.events.public.readonly",
-  "https://www.googleapis.com/auth/calendar.events.readonly",
-  "https://www.googleapis.com/auth/calendar.freebusy",
-  "https://www.googleapis.com/auth/calendar.readonly",
-  "https://www.googleapis.com/auth/calendar.settings.readonly",
   "https://www.googleapis.com/auth/tasks",
-  "https://www.googleapis.com/auth/tasks.readonly",
   "https://www.googleapis.com/auth/forms.body",
-  "https://www.googleapis.com/auth/forms.body.readonly",
-  "https://www.googleapis.com/auth/forms.responses.readonly",
 ] as const;
 
-export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
 export const auth = getAuth(app);
+export const db = firebaseConfig.firestoreDatabaseId
+  ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
+  : getFirestore(app);
+
+/** Proveedor de acceso: sólo identidad (perfil y correo). */
 export const googleAuthProvider = new GoogleAuthProvider();
-for (const scope of GOOGLE_WORKSPACE_SCOPES) {
-  googleAuthProvider.addScope(scope);
+googleAuthProvider.setCustomParameters({ prompt: "select_account" });
+
+/** Proveedor con permisos de Workspace, reservado a flujos de producto. */
+export function createWorkspaceProvider(): GoogleAuthProvider {
+  const provider = new GoogleAuthProvider();
+  for (const scope of GOOGLE_WORKSPACE_SCOPES) provider.addScope(scope);
+  return provider;
 }
 
 export enum OperationType {
@@ -92,18 +103,4 @@ export function handleFirestoreError(
   };
   console.error("Firestore Error: ", JSON.stringify(errInfo));
   throw new Error(JSON.stringify(errInfo));
-}
-
-async function testConnection() {
-  try {
-    await getDocFromServer(doc(db, "test", "connection"));
-  } catch (error) {
-    if (error instanceof Error && error.message.includes("the client is offline")) {
-      console.error("Please check your Firebase configuration.");
-    }
-  }
-}
-
-if (typeof window !== "undefined") {
-  void testConnection();
 }

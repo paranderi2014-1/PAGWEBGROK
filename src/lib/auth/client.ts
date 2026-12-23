@@ -1,4 +1,4 @@
-import { genericOAuthClient } from "better-auth/client/plugins";
+import { oauthPopupClient } from "better-auth/client/plugins";
 import { createAuthClient } from "better-auth/react";
 import { runPreSignInSignOut, runSignOut } from "../../../scripts/sign-out-plan.mjs";
 import { GROK_PROVIDERS } from "./providers";
@@ -18,7 +18,7 @@ import { GROK_PROVIDERS } from "./providers";
  * the visitor stays signed in.
  */
 export const authClient = createAuthClient({
-  plugins: [genericOAuthClient()],
+  plugins: [oauthPopupClient()],
   fetchOptions: {
     onRequest(ctx) {
       const token = getBearerToken();
@@ -143,11 +143,24 @@ export async function signIn(
     return;
   }
 
-  const { data, error } = await authClient.signIn.oauth2({
-    providerId,
-    callbackURL,
-    errorCallbackURL,
-  });
+  // better-auth 1.7 reorganizó los endpoints de OAuth genérico. Este acceso
+  // pertenece al andamiaje de la plantilla y no se usa en el portal (Firebase
+  // es el único proveedor), así que se invoca de forma opcional y con error
+  // controlado en lugar de romper el build.
+  const oauth2 = (
+    authClient.signIn as unknown as {
+      oauth2?: (args: {
+        providerId: string;
+        callbackURL: string;
+        errorCallbackURL: string;
+      }) => Promise<{
+        data?: { url?: string } | null;
+        error?: { message?: string } | null;
+      }>;
+    }
+  ).oauth2;
+  if (!oauth2) throw new Error("El acceso federado de la plantilla no está disponible.");
+  const { data, error } = await oauth2({ providerId, callbackURL, errorCallbackURL });
   if (error) throw new Error(error.message ?? "Sign-in failed");
   if (data?.url) window.location.href = data.url;
 }

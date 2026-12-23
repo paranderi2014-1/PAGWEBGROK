@@ -1,25 +1,27 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
-import { AuthProvider } from "@/lib/auth/provider";
-import { FirebaseErrorBoundary, FirebaseProvider } from "@/lib/firebase-context";
+import { FirebaseErrorBoundary } from "@/lib/firebase-context";
+import { FirebaseAuthProvider } from "@/lib/auth/firebase-auth";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
+import { Footer, Header } from "@/components/portal/chrome";
+import { CursorJustice } from "@/components/portal/effects";
 import appCss from "../styles.css?url";
 
 const APP_NAME = "LexIA Paraguay";
-
-const themeBoot = `(function(){try{var t=localStorage.getItem("lexia-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();`;
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "LexIA Paraguay · Inteligencia Jurídica" },
+      { title: `${APP_NAME} · Ecosistema LegalTech del Paraguay` },
       {
         name: "description",
         content:
-          "LexIA Paraguay — tecnología forense e inteligencia jurídica para abogados, escribanos y estudios de la República del Paraguay.",
+          "LexIA Paraguay — portal institucional del ecosistema LegalTech paraguayo: doce aplicaciones para la operación jurídica y la infraestructura empresarial del derecho.",
       },
-      { name: "theme-color", content: "#050505" },
+      { name: "theme-color", content: "#F9F8F6" },
+      { name: "color-scheme", content: "light" },
+      { name: "author", content: "LexIA Paraguay" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
@@ -27,7 +29,7 @@ export const Route = createRootRoute({
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap",
       },
       { rel: "stylesheet", href: appCss },
       { rel: "manifest", href: "/__grok/manifest.webmanifest" },
@@ -35,20 +37,25 @@ export const Route = createRootRoute({
     ],
   }),
   component: () => (
-    <html lang="es" data-theme="dark" suppressHydrationWarning>
+    <html lang="es" suppressHydrationWarning>
       <head>
         <HeadContent />
-        <script dangerouslySetInnerHTML={{ __html: themeBoot }} />
       </head>
       <body>
         <PreviewHostBridge />
-        <AuthProvider>
-          <FirebaseProvider>
-            <FirebaseErrorBoundary>
+        <FirebaseAuthProvider>
+          <FirebaseErrorBoundary>
+            <a className="skip-link" href="#contenido">
+              Saltar al contenido
+            </a>
+            <Header />
+            <main id="contenido">
               <Outlet />
-            </FirebaseErrorBoundary>
-          </FirebaseProvider>
-        </AuthProvider>
+            </main>
+            <Footer />
+            <CursorJustice />
+          </FirebaseErrorBoundary>
+        </FirebaseAuthProvider>
         <Scripts />
       </body>
     </html>

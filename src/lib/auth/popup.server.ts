@@ -62,7 +62,26 @@ export async function handleAuthPopupRequest(request: Request): Promise<Response
   // Stay first-party for the callback so the session cookie lands in THIS popup.
   const back = `${url.origin}/auth/popup?done=1`;
   try {
-    const apiRes = await auth.api.signInWithOAuth2({
+    // better-auth 1.7 retiró `signInWithOAuth2` del cliente de plugins: este
+    // andamiaje de acceso de la plantilla ya no se usa (el portal autentica
+    // exclusivamente con Firebase). Se accede al endpoint de forma opcional
+    // para no romper el build; si no existe, el popup devuelve un error
+    // controlado en lugar de quedar colgado.
+    const oauthApi = auth.api as unknown as {
+      signInWithOAuth2?: (args: {
+        body: { providerId: string; callbackURL: string; errorCallbackURL: string };
+        headers: Headers;
+        asResponse: true;
+      }) => Promise<Response>;
+    };
+    if (!oauthApi.signInWithOAuth2) {
+      return completionResponse({
+        source: "grok-auth-popup",
+        token: null,
+        error: "oauth_init_unsupported",
+      });
+    }
+    const apiRes = await oauthApi.signInWithOAuth2({
       body: {
         providerId,
         callbackURL: back,
