@@ -13,7 +13,7 @@ import {
   Type,
   type FunctionDeclaration as GenAIFunctionDeclaration,
 } from "@google/genai";
-import firebaseConfig from "../../firebase-applet-config.json";
+import { firebaseConfig, firebaseConfigured } from "@/lib/firebase-config";
 import type { Caso } from "@/lib/lexia-data";
 import {
   buscarRepositorioRAG,
@@ -358,9 +358,26 @@ async function generateWithGenAiFallback(
 }
 
 function getFirebaseAIInstance() {
+  if (!firebaseConfigured) {
+    throw new Error(
+      "Firebase AI Logic no está configurado: faltan las variables públicas VITE_FIREBASE_* requeridas.",
+    );
+  }
+
+  const appConfig = {
+    apiKey: firebaseConfig.apiKey,
+    authDomain: firebaseConfig.authDomain,
+    projectId: firebaseConfig.projectId,
+    appId: firebaseConfig.appId,
+    ...(firebaseConfig.storageBucket ? { storageBucket: firebaseConfig.storageBucket } : {}),
+    ...(firebaseConfig.messagingSenderId
+      ? { messagingSenderId: firebaseConfig.messagingSenderId }
+      : {}),
+  };
+
   const app =
-    getApps().find((a) => a.name === "lexia-ai-server") ??
-    initializeApp(firebaseConfig, "lexia-ai-server");
+    getApps().find((candidate) => candidate.name === "lexia-ai-server") ??
+    initializeApp(appConfig, "lexia-ai-server");
   return getAI(app, { backend: new GoogleAIBackend() });
 }
 
