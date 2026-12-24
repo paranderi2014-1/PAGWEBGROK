@@ -1,144 +1,96 @@
-# Auditoría técnica y pendientes — LexIA Paraguay
+# Auditoría técnica y correcciones — PAGWEBGROK
 
-Documento de ingeniería de la rama `build-public-portal`. Complementa la página
-pública `/auditoria` (fuente: `src/lib/portal/audit.ts`, hallazgos A-01…A-12) con
-el método, la evidencia ejecutada y lo que queda abierto.
+Fecha de revisión: 24/12/2026  
+Rama de trabajo: `build-public-portal`  
+Proyecto: PAGWEBGROK / LexIA Paraguay
 
-## 1. Alcance y método
+## 1. Alcance y límites
 
-1. **Inventario** del repositorio importado: stack (TanStack Start + Vite),
-   rutas, componentes, `package.json`, `package-lock.json`, `bun.lock`,
-   `firebase-applet-config.json`, `firestore.rules`, `security_spec.md`.
-2. **Lectura del flujo de identidad** de punta a punta: montaje de proveedores en
-   `src/routes/__root.tsx`, pantallas de acceso, configuración de Firebase y
-   andamiaje de acceso de la plantilla (`src/lib/auth/*`).
-3. **Auditoría de dependencias** con `npm audit` y verificación de las versiones
-   realmente instaladas leyendo el `package.json` de cada paquete.
-4. **Pruebas y comprobaciones**: `npm test`, `npm run typecheck`, `npm run lint`.
-5. **Verificación en el navegador** del portal servido en la vista previa.
+Se revisaron el árbol de código, rutas de servidor, autenticación Firebase, reglas Firestore, extracción de fuentes jurídicas, índice RAG, cálculo de plazos, persistencia, scripts y configuración de compilación.
 
-## 2. Causa raíz del fallo de autenticación
+Los cambios se realizaron únicamente en `build-public-portal`. No se publicó la aplicación, no se creó ni modificó infraestructura externa, no se cambiaron las reglas en Firebase Console y no se fusionó ninguna rama.
 
-La configuración con la que se importó el proyecto no podía autenticar a nadie:
+## 2. Correcciones implementadas
 
-- `firebase-applet-config.json` conserva una configuración heredada del
-  proyecto `gen-lang-client-0435515630`, distinto del proyecto previsto para
-  el portal (`pagina-web-oficial-12apps`). Ese archivo contiene una clave API
-  de cliente del proyecto antiguo y no debe utilizarse para autenticar el
-  portal.
-- Coexistían **dos autoridades de sesión**: el `AuthProvider` de la plantilla
-  (Better Auth) y el `FirebaseProvider` del proyecto. Ninguna pantalla leía la
-  misma sesión que la otra.
-- Las rutas de acceso de la plantilla (`/login`, `/register`, …) no existían en
-  el árbol de rutas, así que el enlace de acceso terminaba en una página no
-  encontrada.
+### 2.1 Protección de API públicas
+- Se incorporó un guard común para limitar el tamaño real de los cuerpos JSON mediante lectura por streaming.
+- `/api/legal-chat`: máximo 64 KiB por cuerpo, 4.000 caracteres de consulta, hasta 20 URLs de 2.048 caracteres y validación de los datos del expediente.
+- `/api/transcribe`: límite del cuerpo de audio, validación de Base64 y lista permitida de formatos de audio.
+- Límites temporales por dirección de cliente: 12 consultas jurídicas y 5 transcripciones por ventana de 10 minutos; el formulario de contacto conserva 6 envíos por ventana de 10 minutos.
+- Las respuestas de exceso incluyen HTTP 429 y `Retry-After`; los errores internos ya no devuelven al visitante mensajes crudos del proveedor.
 
-**Reparación**: Firebase Authentication queda como único proveedor del portal.
-La configuración pública se lee de variables `VITE_FIREBASE_*`
-(`src/lib/firebase-config.ts`) y, cuando faltan claves, la interfaz muestra un
-estado de configuración explícito en lugar de fallar en silencio. Las rutas de
-acceso existen y comparten la sesión de Firebase. La revisión del código confirma
-que `legal-agent.server.ts` también construye su configuración de Firebase AI
-Logic a partir de `firebaseConfig`, alimentado por esas variables de entorno;
-no lee el `projectId` del archivo JSON. Por tanto, `firebase-applet-config.json`
-es actualmente un artefacto heredado no consumido por el código de ejecución.
-La clave API incluida en ese archivo es una clave de cliente, no una contraseña;
-aun así, corresponde restringirla en Google Cloud y retirarla del repositorio si
-ninguna herramienta externa la necesita.
+**Limitación importante:** el limitador conserva estado en memoria por instancia. Es una defensa básica y no una garantía distribuida entre instancias serverless. Para producción con tráfico real debe conectarse a un almacén compartido o a un mecanismo de rate limiting del proveedor de hosting. No se creó ese servicio.
 
-## 3. Dependencias
+### 2.2 Recuperación de fuentes oficiales
+- Se aceptan exclusivamente URLs HTTPS de dominios incluidos en la lista institucional.
+- Se rechazan HTTP, credenciales embebidas, puertos alternativos, direcciones IP y nombres locales.
+- Las redirecciones se siguen manualmente y cada destino se valida antes de efectuar la siguiente petición.
+- Se limita el número de redirecciones, se conserva el timeout y se limita la lectura del documento HTML a 1,5 MB.
+- Los cuerpos de respuestas que no se procesan se cancelan para evitar descargas innecesarias.
 
-`npm audit` reportaba 7 avisos sobre el árbol instalado. La revisión mostró que
-los avisos provenían del `package-lock.json` versionado, que se había quedado en
-las versiones anteriores a la actualización de `package.json`:
+Esto reduce el riesgo de redirección hacia destinos externos y de descargas ilimitadas. No convierte una extracción HTML en una verificación de autenticidad, integridad o vigencia jurídica del documento.
 
-| Paquete | Lockfile anterior | Resuelto e instalado | Aviso |
-| --- | --- | --- | --- |
-| vite | 8.3.4 | 8.4.5 | GHSA-p4f5-76q4-ffq7 (RCE en servidor de desarrollo) |
-| zod | 4.6.5 | 4.6.7 | GHSA-mrhx-c7xc-m3w5 (memoria) |
-| better-auth | 1.6.33 | 1.7.31 | 5 avisos (OAuth proxy, magic link, teléfono) |
-| semver | 6.3.1 | 6.3.2 | ReDoS |
-| seroval | 1.6.9 | 1.9.5 | inyección en serialización |
+### 2.3 Cómputo de plazos
+- Se separó el cálculo en un módulo verificable.
+- La lista de feriados sigue siendo referencial para 2026.
+- Si el período calculado incluye un año no cubierto por esa lista, el resultado ahora lo advierte expresamente y no presenta el vencimiento como concluyente.
 
-Se regeneró `package-lock.json` a partir de `package.json`, de modo que el
-lockfile fija exactamente las versiones corregidas que ya estaban instaladas.
-Better Auth sigue en el árbol como andamiaje del entorno, pero no participa en
-la autenticación del portal.
+No se afirma que la lista de feriados de 2026 sea un calendario oficial completo. Deben contrastarse feriados, asuetos, acordadas y reglas específicas del fuero.
 
-## 4. Pruebas heredadas de la plantilla
+### 2.4 Persistencia del formulario de contacto
+- Se mantiene PGLite para la vista previa local.
+- En producción, si la aplicación solo dispone de PGLite efímera y no de Postgres persistente, el endpoint devuelve HTTP 503 e informa que el mensaje no fue guardado.
+- Así se evita mostrar una referencia de éxito cuando el registro podría perderse al reiniciar la instancia.
 
-Doce pruebas de la plantilla fallaban. La revisión distinguió dos causas:
+Para habilitar el formulario en producción sigue siendo necesario configurar una base persistente mediante `DATABASE_URL`.
 
-- **Nueve** asumían un espacio de trabajo sin marca propia: el `title` de
-  `src/lib/og/site.json` se imponía sobre el `<title>` de cada página (malo para
-  SEO en un portal multipágina) y el `public/og.jpg` real se detectaba como
-  tarjeta personalizada. Se retiró `title` de `site.json` —el `og:title` pasa a
-  ser el de cada ruta— y las dos pruebas del camino de reserva
-  (`og.grok.me`) se aislaron con un directorio temporal para que ejerciten ese
-  camino en lugar de la tarjeta real del portal.
-- **Tres** verificaban que la plantilla "envía el acceso apagado"
-  (`.grok/app-env.json`). El archivo existía en `.gitignore` y no se versionaba,
-  así que las pruebas dependían del estado del sandbox. Se versionó el archivo
-  (`{"VITE_AUTH_ENABLED": "false"}`): el portal autentica con Firebase y este
-  indicador sólo gobierna el andamiaje de la plantilla.
+### 2.5 Matriz Firestore
+- Se corrigió el nombre del caso de prueba que confundía correo no verificado con una denegación por autenticación.
+- La regla actual define la verificación de correo como opcional: `isVerified()` solo exige sesión autenticada. El caso de la matriz sigue siendo denegado por tener un payload incompleto.
+- No se cambió ni publicó ninguna regla en Firebase Console.
 
-## 5. Verificación ejecutada
+La ejecución contra Firebase Emulator Suite sigue pendiente; la matriz declarativa no equivale a una prueba real del motor de reglas.
+
+## 3. Hallazgos que permanecen abiertos
+
+1. **Rate limiting distribuido:** el control actual es por instancia. Hace falta un almacén compartido o control nativo del hosting antes de considerar mitigado por completo el abuso de API.
+2. **Firebase Auth:** Google y correo electrónico aparecen habilitados en Firebase, pero no se pudo probar un inicio de sesión real desde el dominio final. PAGWEBGROK todavía no está publicada y no deben agregarse dominios de otro proyecto.
+3. **Firestore:** falta ejecutar pruebas contra el emulador y comprobar en entorno real el aislamiento por UID. La consola y el repositorio deben mantenerse sincronizados cuando se modifiquen reglas.
+4. **Base de datos:** no se ha provisionado ni conectado Postgres persistente. El formulario de contacto queda protegido por el cierre preventivo en producción.
+5. **RAG jurídico:** el índice interno contiene alrededor de 32 fichas estáticas y usa búsqueda por coincidencia de términos. No es una base exhaustiva de legislación paraguaya ni un repositorio íntegro de jurisprudencia. Los estados de vigencia del índice no reemplazan la consulta de la ficha oficial, sus reformas, derogaciones y decisiones judiciales.
+6. **Documentos PDF:** el extractor identifica disponibilidad y tipo PDF, pero no extrae el texto completo del PDF. La lectura y análisis íntegro de esos documentos requieren un pipeline documental adicional.
+7. **Calendario procesal:** no hay calendario oficial completo para todos los años. El resultado es orientativo y debe verificarse con fuente oficial y regla procesal aplicable.
+8. **Verificación visual y autenticación:** no se completó un recorrido end-to-end en navegador. La prueba automatizada anterior no pudo iniciar Chromium por una dependencia del entorno; la compilación sí se verificó por separado.
+9. **Publicación:** no se realizó despliegue. La vinculación de Vercel, las variables de producción y los dominios autorizados de Firebase siguen pendientes.
+
+## 4. Verificaciones ejecutadas tras las correcciones
 
 | Comprobación | Resultado |
 | --- | --- |
-| `npm test` (197 pruebas de `scripts/` + 59 de `src/`) | 256 aprobadas, 0 fallidas |
-| `npm run typecheck` | sin errores |
-| `npm run lint` | 0 errores, 6 avisos `react-refresh` |
-| `/` y `/apps` en la vista previa (480 px) | renderizan, sin desborde horizontal ni errores de consola |
-| Catálogo | 12 fichas enlazadas (`/apps/<slug>`) |
-| Ficha `/apps/corporate-gold` | renderiza con su título propio |
-| Formulario de contacto | validación de servidor (4 errores de campo) y alta real con referencia `LEX-…` |
-| `/login` | renderiza (no es 404) |
-| `/robots.txt`, `/sitemap.xml` | responden con el contenido esperado |
-| Ruta inexistente | responde `404` |
+| Pruebas de scripts | 197 aprobadas, 0 fallidas |
+| Pruebas TypeScript | 77 aprobadas, 0 fallidas |
+| Total | 274 aprobadas, 0 fallidas |
+| TypeScript | `npm run typecheck` sin errores |
+| ESLint | 0 errores; 6 advertencias preexistentes de Fast Refresh |
+| Build | `npm run build:dev` finalizó correctamente |
+| Dependencias | `npm audit`: 0 vulnerabilidades conocidas en el árbol auditado |
 
-## 6. Pendientes
+Las pruebas nuevas cubren límites de tasa, límites de tamaño de cuerpo, JSON inválido, URL HTTPS oficial, redirecciones oficiales/no oficiales, límites de descarga, persistencia en producción y años de calendario no cubiertos.
 
-1. **Configuración real de Firebase**: cargar `VITE_FIREBASE_API_KEY`,
-   `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID` y
-   `VITE_FIREBASE_APP_ID` del proyecto `pagina-web-oficial-12apps`. Sin ellas el
-   acceso muestra su estado de configuración (no bloquea la navegación, pero
-   nadie puede iniciar sesión).
-2. **`VITE_SITE_URL`**: habilita las URL canónicas y las URL absolutas del
-   sitemap. Sin ella el sitemap usa el origen de la petición.
-3. **Persistencia de las solicitudes**: sin `DATABASE_URL` la base es PGLite
-   embebida y las solicitudes de contacto viven sólo mientras el proceso está en
-   marcha. Antes de publicar hay que conectar una base Postgres gestionada.
-4. **Reglas de Firestore**: `firestore.rules` y `firestore.rules.test.ts` no se
-   ejecutaron en esta rama (requieren el emulador). Revisarlas antes de exponer
-   datos de usuario.
-5. **`GEMINI_API_KEY`**: el asistente jurídico y el dictado la usan del lado del
-   servidor; sin ella esas rutas responden con un mensaje explícito.
-6. **Despliegue**: el portal se despliega en Vercel (`vercel.json`). Falta
-   publicar y volver a ejecutar la verificación de navegador contra el dominio
-   real, incluida la inyección de metadatos de la plataforma.
-7. **Bun**: el repositorio conserva `bun.lock`, que no se regeneró en esta rama;
-   conviene alinearlo o retirarlo para no dejar dos lockfiles con versiones
-   distintas.
+## 5. Estado de ramas y publicación
 
-## 7. Verificación de sincronización y entorno — 23/12/2026
+- Rama autorizada: `build-public-portal`.
+- No se realizó merge ni PR de fusión.
+- No se modificaron `main` ni `github-export-public-lexia`.
+- No se desplegó PAGWEBGROK.
+- El estado de compilación del constructor Base44 había mostrado `error`; la compilación de desarrollo ejecutada directamente en el proyecto terminó con código 0. Debe distinguirse ese estado del constructor del resultado del build local.
 
-- **Base44 ↔ GitHub**: la rama `build-public-portal` apunta en ambas plataformas
-  al commit `f02cb5bbd3566ee2288f1b372449a96d39ce6d70`; el árbol de trabajo está
-  limpio. No hay diferencias pendientes de sincronización.
-- **Relación con `main`**: `build-public-portal` está 18 commits por delante y
-  ninguno por detrás. No se realizó ni se recomienda una fusión automática.
-- **Pruebas ejecutadas en esta revisión**: `npm test` — 256 aprobadas, 0
-  fallidas; `npm run typecheck` — correcto; `npm run lint` — 0 errores y 6
-  advertencias `react-refresh`; `npm audit` — 0 vulnerabilidades.
-- **Variables del entorno de auditoría Base44**: no estaban configuradas
-  `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`,
-  `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`, `VITE_SITE_URL`,
-  `DATABASE_URL` ni `GEMINI_API_KEY`. Esto describe el entorno inspeccionado,
-  no demuestra por sí solo el estado de otros entornos.
-- **Vercel**: en el equipo LexIAParaguay no se encontró un proyecto vinculado al
-  repositorio `paranderi2014-1/PAGWEBGROK`. Los proyectos visibles están ligados
-  a otros repositorios. El despliegue de este repositorio queda pendiente de
-  vincular al proyecto Vercel correcto y configurar sus variables; no se creó
-  ni modificó ningún proyecto de Vercel durante esta revisión.
+## 6. Próximos requisitos para producción
 
+1. Configurar un rate limiter compartido o nativo del hosting.
+2. Conectar Postgres persistente y verificar migraciones.
+3. Configurar y validar las variables de producción de Firebase y Gemini, sin exponer secretos.
+4. Publicar solo cuando se autorice y agregar exclusivamente los dominios reales de PAGWEBGROK a Firebase Auth.
+5. Ejecutar Firebase Emulator Suite y pruebas de seguridad.
+6. Realizar pruebas end-to-end de registro, Google Login, chat, dictado, contacto, expedientes y recuperación de documentos oficiales.
+7. Ampliar el RAG con documentos oficiales íntegros, identificadores estables, historial de reformas y trazabilidad de cada versión normativa.
