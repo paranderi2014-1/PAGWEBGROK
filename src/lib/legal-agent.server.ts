@@ -231,6 +231,7 @@ async function probeSingleUrl(url: string): Promise<UrlProbeResult> {
           },
         });
       }
+      await res.body?.cancel().catch(() => undefined);
       return {
         url,
         consultedAt,
@@ -255,6 +256,7 @@ async function probeSingleUrl(url: string): Promise<UrlProbeResult> {
 
     const contentType = res.headers.get("content-type");
     if (!res.ok) {
+      await res.body?.cancel().catch(() => undefined);
       return {
         url,
         consultedAt,
@@ -267,6 +269,7 @@ async function probeSingleUrl(url: string): Promise<UrlProbeResult> {
     }
 
     if (contentType && contentType.toLowerCase().includes("pdf")) {
+      await res.body?.cancel().catch(() => undefined);
       return {
         url,
         consultedAt,
