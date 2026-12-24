@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
 import { dbSource, getSql } from "@/lib/db";
 import { canPersistContactInEnvironment } from "@/lib/security/persistence-guard";
-import { consumeRateLimit, getClientAddress } from "@/lib/security/request-guard";
+import { consumeRateLimit, getClientAddress, readBoundedJson } from "@/lib/security/request-guard";
 
 /**
  * Registro de solicitudes de contacto y demostración.
@@ -92,14 +92,15 @@ export const Route = createFileRoute("/api/contact")({
           );
         }
 
-        let body: unknown;
-        try {
-          body = await request.json();
-        } catch {
-          return Response.json({ ok: false, message: "Solicitud inválida." }, { status: 400 });
+        const body = await readBoundedJson<unknown>(request, 16 * 1024);
+        if (!body.ok) {
+          return Response.json(
+            { ok: false, message: body.message },
+            { status: body.status },
+          );
         }
 
-        const parsed = schema.safeParse(body);
+        const parsed = schema.safeParse(body.value);
         if (!parsed.success) {
           const errors: Record<string, string> = {};
           for (const issue of parsed.error.issues) {
