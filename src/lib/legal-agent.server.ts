@@ -13,7 +13,8 @@ import {
   Type,
   type FunctionDeclaration as GenAIFunctionDeclaration,
 } from "@google/genai";
-import firebaseConfig from "../../firebase-applet-config.json";
+import { firebaseConfig, firebaseConfigured } from "@/lib/firebase-config";
+import { fetchOfficialResponse, readLimitedResponseText } from "@/lib/official-fetch.server";
 import type { Caso } from "@/lib/lexia-data";
 import {
   buscarRepositorioRAG,
@@ -47,6 +48,7 @@ const GENAI_MODEL = "gemini-4-hydrogen";
 const GENAI_FALLBACK_MODEL = "gemini-3.1-flash-lite";
 const FIREBASE_AI_MODEL = "gemini-2.5-flash";
 const MAX_PROMPT_CHARS = 4000;
+const MAX_OFFICIAL_DOCUMENT_BYTES = 1_500_000;
 const MAX_STAGE_OUTPUT_TOKENS = 2048;
 const TOTAL_TOKEN_BUDGET = 16000;
 
@@ -212,14 +214,14 @@ async function probeSingleUrl(url: string): Promise<UrlProbeResult> {
 
   try {
     if (looksLikePdf) {
-      let res = await fetch(url, {
+      let res = await fetchOfficialResponse(url, {
         method: "HEAD",
         redirect: "follow",
         signal: AbortSignal.timeout(6500),
         headers: { "User-Agent": "LexIA-Paraguay-Verifier/1.0" },
       });
       if (res.status === 405 || res.status === 501) {
-        res = await fetch(url, {
+        res = await fetchOfficialResponse(url, {
           method: "GET",
           redirect: "follow",
           signal: AbortSignal.timeout(6500),
@@ -229,6 +231,7 @@ async function probeSingleUrl(url: string): Promise<UrlProbeResult> {
           },
         });
       }
+      await res.body?.cancel().catch(() => undefined);
       return {
         url,
         consultedAt,
@@ -241,7 +244,7 @@ async function probeSingleUrl(url: string): Promise<UrlProbeResult> {
       };
     }
 
-    const res = await fetch(url, {
+    const res = await fetchOfficialResponse(url, {
       method: "GET",
       redirect: "follow",
       signal: AbortSignal.timeout(7000),
@@ -253,6 +256,7 @@ async function probeSingleUrl(url: string): Promise<UrlProbeResult> {
 
     const contentType = res.headers.get("content-type");
     if (!res.ok) {
+      await res.body?.cancel().catch(() => undefined);
       return {
         url,
         consultedAt,
@@ -265,6 +269,7 @@ async function probeSingleUrl(url: string): Promise<UrlProbeResult> {
     }
 
     if (contentType && contentType.toLowerCase().includes("pdf")) {
+      await res.body?.cancel().catch(() => undefined);
       return {
         url,
         consultedAt,
@@ -276,7 +281,7 @@ async function probeSingleUrl(url: string): Promise<UrlProbeResult> {
       };
     }
 
-    const rawText = (await res.text()).slice(0, 180_000);
+    const rawText = await readLimitedResponseText(res, MAX_OFFICIAL_DOCUMENT_BYTES);
     const meta = extractHtmlDocumentMetadata(rawText);
     return {
       url,
@@ -358,9 +363,26 @@ async function generateWithGenAiFallback(
 }
 
 function getFirebaseAIInstance() {
+  if (!firebaseConfigured) {
+    throw new Error(
+      "Firebase AI Logic no está configurado: faltan las variables públicas VITE_FIREBASE_* requeridas.",
+    );
+  }
+
+  const appConfig = {
+    apiKey: firebaseConfig.apiKey,
+    authDomain: firebaseConfig.authDomain,
+    projectId: firebaseConfig.projectId,
+    appId: firebaseConfig.appId,
+    ...(firebaseConfig.storageBucket ? { storageBucket: firebaseConfig.storageBucket } : {}),
+    ...(firebaseConfig.messagingSenderId
+      ? { messagingSenderId: firebaseConfig.messagingSenderId }
+      : {}),
+  };
+
   const app =
-    getApps().find((a) => a.name === "lexia-ai-server") ??
-    initializeApp(firebaseConfig, "lexia-ai-server");
+    getApps().find((candidate) => candidate.name === "lexia-ai-server") ??
+    initializeApp(appConfig, "lexia-ai-server");
   return getAI(app, { backend: new GoogleAIBackend() });
 }
 
@@ -561,7 +583,7 @@ export async function runHybridLegalAgent(input: LegalChatRequestInput): Promise
     }
   }
 
-  // Auto-seed up to 2 verified direct BACN/CSJ statute fichas matched from our 31-norm RAG catalog
+  // Auto-seed up to 2 direct BACN/CSJ statute fichas matched from the internal RAG catalog
   // when user did not explicitly supply specific statute fichas
   const hasSpecificFicha = officialChecks.some((c) => /\/leyes-paraguayas\/\d+/i.test(c.normalizedUrl));
   if (!hasSpecificFicha && officialChecks.length < MAX_URLS_PER_REQUEST) {

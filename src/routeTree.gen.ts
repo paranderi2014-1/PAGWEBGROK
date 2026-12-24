@@ -10,33 +10,297 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuditoriaRouteImport } from './routes/auditoria'
+import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as CriterioRouteImport } from './routes/criterio'
+import { Route as DemoRouteImport } from './routes/demo'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as MarcoLegalRouteImport } from './routes/marco-legal'
+import { Route as PlanesRouteImport } from './routes/planes'
+import { Route as PlataformaRouteImport } from './routes/plataforma'
+import { Route as PrivacidadRouteImport } from './routes/privacidad'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as RobotsDottxtRouteImport } from './routes/robots[.]txt'
+import { Route as SitemapDotxmlRouteImport } from './routes/sitemap[.]xml'
+import { Route as TerminosRouteImport } from './routes/terminos'
+import { Route as ApiContactRouteImport } from './routes/api/contact'
+import { Route as ApiLegalChatRouteImport } from './routes/api/legal-chat'
+import { Route as ApiTranscribeRouteImport } from './routes/api/transcribe'
+import { Route as AppsIndexRouteImport } from './routes/apps.index'
+import { Route as AppsSlugRouteImport } from './routes/apps.$slug'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuditoriaRoute = AuditoriaRouteImport.update({
+  id: '/auditoria',
+  path: '/auditoria',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CriterioRoute = CriterioRouteImport.update({
+  id: '/criterio',
+  path: '/criterio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DemoRoute = DemoRouteImport.update({
+  id: '/demo',
+  path: '/demo',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MarcoLegalRoute = MarcoLegalRouteImport.update({
+  id: '/marco-legal',
+  path: '/marco-legal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlanesRoute = PlanesRouteImport.update({
+  id: '/planes',
+  path: '/planes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlataformaRoute = PlataformaRouteImport.update({
+  id: '/plataforma',
+  path: '/plataforma',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacidadRoute = PrivacidadRouteImport.update({
+  id: '/privacidad',
+  path: '/privacidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RobotsDottxtRoute = RobotsDottxtRouteImport.update({
+  id: '/robots.txt',
+  path: '/robots.txt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SitemapDotxmlRoute = SitemapDotxmlRouteImport.update({
+  id: '/sitemap.xml',
+  path: '/sitemap.xml',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TerminosRoute = TerminosRouteImport.update({
+  id: '/terminos',
+  path: '/terminos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiContactRoute = ApiContactRouteImport.update({
+  id: '/api/contact',
+  path: '/api/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiLegalChatRoute = ApiLegalChatRouteImport.update({
+  id: '/api/legal-chat',
+  path: '/api/legal-chat',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiTranscribeRoute = ApiTranscribeRouteImport.update({
+  id: '/api/transcribe',
+  path: '/api/transcribe',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppsIndexRoute = AppsIndexRouteImport.update({
+  id: '/apps/',
+  path: '/apps/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AppsSlugRoute = AppsSlugRouteImport.update({
+  id: '/apps/$slug',
+  path: '/apps/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auditoria': typeof AuditoriaRoute
+  '/contacto': typeof ContactoRoute
+  '/criterio': typeof CriterioRoute
+  '/demo': typeof DemoRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/marco-legal': typeof MarcoLegalRoute
+  '/planes': typeof PlanesRoute
+  '/plataforma': typeof PlataformaRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/register': typeof RegisterRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terminos': typeof TerminosRoute
+  '/api/contact': typeof ApiContactRoute
+  '/api/legal-chat': typeof ApiLegalChatRoute
+  '/api/transcribe': typeof ApiTranscribeRoute
+  '/apps/$slug': typeof AppsSlugRoute
+  '/apps/': typeof AppsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auditoria': typeof AuditoriaRoute
+  '/contacto': typeof ContactoRoute
+  '/criterio': typeof CriterioRoute
+  '/demo': typeof DemoRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/marco-legal': typeof MarcoLegalRoute
+  '/planes': typeof PlanesRoute
+  '/plataforma': typeof PlataformaRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/register': typeof RegisterRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terminos': typeof TerminosRoute
+  '/api/contact': typeof ApiContactRoute
+  '/api/legal-chat': typeof ApiLegalChatRoute
+  '/api/transcribe': typeof ApiTranscribeRoute
+  '/apps/$slug': typeof AppsSlugRoute
+  '/apps': typeof AppsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/auditoria': typeof AuditoriaRoute
+  '/contacto': typeof ContactoRoute
+  '/criterio': typeof CriterioRoute
+  '/demo': typeof DemoRoute
+  '/forgot-password': typeof ForgotPasswordRoute
+  '/login': typeof LoginRoute
+  '/marco-legal': typeof MarcoLegalRoute
+  '/planes': typeof PlanesRoute
+  '/plataforma': typeof PlataformaRoute
+  '/privacidad': typeof PrivacidadRoute
+  '/register': typeof RegisterRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/robots.txt': typeof RobotsDottxtRoute
+  '/sitemap.xml': typeof SitemapDotxmlRoute
+  '/terminos': typeof TerminosRoute
+  '/api/contact': typeof ApiContactRoute
+  '/api/legal-chat': typeof ApiLegalChatRoute
+  '/api/transcribe': typeof ApiTranscribeRoute
+  '/apps/$slug': typeof AppsSlugRoute
+  '/apps/': typeof AppsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auditoria'
+    | '/contacto'
+    | '/criterio'
+    | '/demo'
+    | '/forgot-password'
+    | '/login'
+    | '/marco-legal'
+    | '/planes'
+    | '/plataforma'
+    | '/privacidad'
+    | '/register'
+    | '/reset-password'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/terminos'
+    | '/api/contact'
+    | '/api/legal-chat'
+    | '/api/transcribe'
+    | '/apps/$slug'
+    | '/apps/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auditoria'
+    | '/contacto'
+    | '/criterio'
+    | '/demo'
+    | '/forgot-password'
+    | '/login'
+    | '/marco-legal'
+    | '/planes'
+    | '/plataforma'
+    | '/privacidad'
+    | '/register'
+    | '/reset-password'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/terminos'
+    | '/api/contact'
+    | '/api/legal-chat'
+    | '/api/transcribe'
+    | '/apps/$slug'
+    | '/apps'
+  id:
+    | '__root__'
+    | '/'
+    | '/auditoria'
+    | '/contacto'
+    | '/criterio'
+    | '/demo'
+    | '/forgot-password'
+    | '/login'
+    | '/marco-legal'
+    | '/planes'
+    | '/plataforma'
+    | '/privacidad'
+    | '/register'
+    | '/reset-password'
+    | '/robots.txt'
+    | '/sitemap.xml'
+    | '/terminos'
+    | '/api/contact'
+    | '/api/legal-chat'
+    | '/api/transcribe'
+    | '/apps/$slug'
+    | '/apps/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuditoriaRoute: typeof AuditoriaRoute
+  ContactoRoute: typeof ContactoRoute
+  CriterioRoute: typeof CriterioRoute
+  DemoRoute: typeof DemoRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
+  LoginRoute: typeof LoginRoute
+  MarcoLegalRoute: typeof MarcoLegalRoute
+  PlanesRoute: typeof PlanesRoute
+  PlataformaRoute: typeof PlataformaRoute
+  PrivacidadRoute: typeof PrivacidadRoute
+  RegisterRoute: typeof RegisterRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  RobotsDottxtRoute: typeof RobotsDottxtRoute
+  SitemapDotxmlRoute: typeof SitemapDotxmlRoute
+  TerminosRoute: typeof TerminosRoute
+  ApiContactRoute: typeof ApiContactRoute
+  ApiLegalChatRoute: typeof ApiLegalChatRoute
+  ApiTranscribeRoute: typeof ApiTranscribeRoute
+  AppsSlugRoute: typeof AppsSlugRoute
+  AppsIndexRoute: typeof AppsIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +312,171 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/auditoria': {
+      id: '/auditoria'
+      path: '/auditoria'
+      fullPath: '/auditoria'
+      preLoaderRoute: typeof AuditoriaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/criterio': {
+      id: '/criterio'
+      path: '/criterio'
+      fullPath: '/criterio'
+      preLoaderRoute: typeof CriterioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/demo': {
+      id: '/demo'
+      path: '/demo'
+      fullPath: '/demo'
+      preLoaderRoute: typeof DemoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/marco-legal': {
+      id: '/marco-legal'
+      path: '/marco-legal'
+      fullPath: '/marco-legal'
+      preLoaderRoute: typeof MarcoLegalRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/planes': {
+      id: '/planes'
+      path: '/planes'
+      fullPath: '/planes'
+      preLoaderRoute: typeof PlanesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/plataforma': {
+      id: '/plataforma'
+      path: '/plataforma'
+      fullPath: '/plataforma'
+      preLoaderRoute: typeof PlataformaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacidad': {
+      id: '/privacidad'
+      path: '/privacidad'
+      fullPath: '/privacidad'
+      preLoaderRoute: typeof PrivacidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/robots.txt': {
+      id: '/robots.txt'
+      path: '/robots.txt'
+      fullPath: '/robots.txt'
+      preLoaderRoute: typeof RobotsDottxtRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sitemap.xml': {
+      id: '/sitemap.xml'
+      path: '/sitemap.xml'
+      fullPath: '/sitemap.xml'
+      preLoaderRoute: typeof SitemapDotxmlRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terminos': {
+      id: '/terminos'
+      path: '/terminos'
+      fullPath: '/terminos'
+      preLoaderRoute: typeof TerminosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/contact': {
+      id: '/api/contact'
+      path: '/api/contact'
+      fullPath: '/api/contact'
+      preLoaderRoute: typeof ApiContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/legal-chat': {
+      id: '/api/legal-chat'
+      path: '/api/legal-chat'
+      fullPath: '/api/legal-chat'
+      preLoaderRoute: typeof ApiLegalChatRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/transcribe': {
+      id: '/api/transcribe'
+      path: '/api/transcribe'
+      fullPath: '/api/transcribe'
+      preLoaderRoute: typeof ApiTranscribeRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/apps/': {
+      id: '/apps/'
+      path: '/apps'
+      fullPath: '/apps/'
+      preLoaderRoute: typeof AppsIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/apps/$slug': {
+      id: '/apps/$slug'
+      path: '/apps/$slug'
+      fullPath: '/apps/$slug'
+      preLoaderRoute: typeof AppsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuditoriaRoute: AuditoriaRoute,
+  ContactoRoute: ContactoRoute,
+  CriterioRoute: CriterioRoute,
+  DemoRoute: DemoRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
+  LoginRoute: LoginRoute,
+  MarcoLegalRoute: MarcoLegalRoute,
+  PlanesRoute: PlanesRoute,
+  PlataformaRoute: PlataformaRoute,
+  PrivacidadRoute: PrivacidadRoute,
+  RegisterRoute: RegisterRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  RobotsDottxtRoute: RobotsDottxtRoute,
+  SitemapDotxmlRoute: SitemapDotxmlRoute,
+  TerminosRoute: TerminosRoute,
+  ApiContactRoute: ApiContactRoute,
+  ApiLegalChatRoute: ApiLegalChatRoute,
+  ApiTranscribeRoute: ApiTranscribeRoute,
+  AppsSlugRoute: AppsSlugRoute,
+  AppsIndexRoute: AppsIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

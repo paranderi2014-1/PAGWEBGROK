@@ -1,25 +1,29 @@
 import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
-import { AuthProvider } from "@/lib/auth/provider";
 import { FirebaseErrorBoundary, FirebaseProvider } from "@/lib/firebase-context";
+import { FirebaseAuthProvider } from "@/lib/auth/firebase-auth";
 import { PreviewHostBridge } from "@/components/preview-host-bridge";
+import { Footer, Header } from "@/components/portal/chrome";
 import appCss from "../styles.css?url";
 
 const APP_NAME = "LexIA Paraguay";
 
-const themeBoot = `(function(){try{var t=localStorage.getItem("lexia-theme");if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();`;
+// La identidad del portal es negra y dorada: el tema oscuro es el predeterminado
+// y el claro sólo se aplica si la persona lo eligió con el conmutador.
+const themeBoot = `(function(){try{var t=localStorage.getItem("lexia-theme");if(t!=="light"&&t!=="dark"){t="dark";}document.documentElement.setAttribute("data-theme",t);}catch(e){}})();`;
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "LexIA Paraguay · Inteligencia Jurídica" },
+      { title: `${APP_NAME} · Ecosistema LegalTech del Paraguay` },
       {
         name: "description",
         content:
-          "LexIA Paraguay — tecnología forense e inteligencia jurídica para abogados, escribanos y estudios de la República del Paraguay.",
+          "LexIA Paraguay — portal institucional del ecosistema LegalTech paraguayo: doce aplicaciones para la operación jurídica y la infraestructura empresarial del derecho.",
       },
       { name: "theme-color", content: "#050505" },
+      { name: "author", content: "LexIA Paraguay" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
@@ -42,13 +46,20 @@ export const Route = createRootRoute({
       </head>
       <body>
         <PreviewHostBridge />
-        <AuthProvider>
+        <FirebaseAuthProvider>
           <FirebaseProvider>
             <FirebaseErrorBoundary>
-              <Outlet />
+              <a className="skip-link" href="#contenido">
+                Saltar al contenido
+              </a>
+              <Header />
+              <main id="contenido">
+                <Outlet />
+              </main>
+              <Footer />
             </FirebaseErrorBoundary>
           </FirebaseProvider>
-        </AuthProvider>
+        </FirebaseAuthProvider>
         <Scripts />
       </body>
     </html>

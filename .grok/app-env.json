@@ -1,0 +1,10 @@
+{
+  "VITE_AUTH_ENABLED": "false",
+  "VITE_FIREBASE_API_KEY": "AIzaSyBcTVQgND4rJ7rJI7J6tBpWSx-vJsO0atc",
+  "VITE_FIREBASE_AUTH_DOMAIN": "pagina-web-oficial-12apps.firebaseapp.com",
+  "VITE_FIREBASE_PROJECT_ID": "pagina-web-oficial-12apps",
+  "VITE_FIREBASE_STORAGE_BUCKET": "pagina-web-oficial-12apps.firebasestorage.app",
+  "VITE_FIREBASE_MESSAGING_SENDER_ID": "990731720939",
+  "VITE_FIREBASE_APP_ID": "1:990731720939:web:ad9f581cc67810d9d406ae",
+  "VITE_FIREBASE_MEASUREMENT_ID": "G-3PM9WCGD4D"
+}

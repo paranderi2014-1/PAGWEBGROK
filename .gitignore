@@ -1,6 +1,5 @@
 auth.json
 secrets.json
-.grok/app-env.json
 *.pem
 *.key
 credentials.json
@@ -19,4 +18,3 @@ build/
 credentials.json
 auth.json
 secrets.json
-.grok/app-env.json

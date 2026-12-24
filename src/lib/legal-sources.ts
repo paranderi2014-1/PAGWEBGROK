@@ -233,20 +233,34 @@ export function classifyOfficialSource(rawUrl: string): OfficialUrlCheck {
     };
   }
 
-  if (parsed.protocol !== "https:" && parsed.protocol !== "http:") {
+  const host = parsed.hostname.toLowerCase().replace(/^\[|\]$/g, "");
+  const isIpAddress = /^\d{1,3}(?:\.\d{1,3}){3}$/.test(host) || host.includes(":");
+  const isLocalHost =
+    host === "localhost" ||
+    host.endsWith(".localhost") ||
+    host.endsWith(".local") ||
+    host.endsWith(".internal");
+
+  if (
+    parsed.protocol !== "https:" ||
+    parsed.username !== "" ||
+    parsed.password !== "" ||
+    (parsed.port !== "" && parsed.port !== "443") ||
+    isIpAddress ||
+    isLocalHost
+  ) {
     return {
       valid: false,
       normalizedUrl: parsed.toString(),
-      host: parsed.hostname.toLowerCase(),
+      host,
       institution: "OTRA",
-      institutionName: "Protocolo no admitido",
+      institutionName: "URL no segura",
       priorityRole: "complementaria",
       isPdf: false,
-      reason: "Solo se admiten enlaces HTTP/HTTPS.",
+      reason: "Solo se admiten URLs HTTPS de dominios oficiales, sin credenciales ni puertos alternativos.",
     };
   }
 
-  const host = parsed.hostname.toLowerCase();
   const isPdf = /\.pdf($|\?)/i.test(parsed.pathname + parsed.search);
 
   for (const inst of OFFICIAL_INSTITUTIONS) {
@@ -280,6 +294,16 @@ export function classifyOfficialSource(rawUrl: string): OfficialUrlCheck {
     isPdf,
     reason: `Dominio no autorizado (${host}). LexIA prioriza exclusivamente fuentes oficiales (bacn.gov.py, csj.gov.py, pj.gov.py, congreso.gov.py, gacetaoficial.gov.py).`,
   };
+}
+
+export function resolveOfficialRedirect(currentUrl: string, location: string): string | null {
+  try {
+    const target = new URL(location, currentUrl);
+    const check = classifyOfficialSource(target.toString());
+    return check.valid ? check.normalizedUrl : null;
+  } catch {
+    return null;
+  }
 }
 
 export function extractUrlsFromText(text: string): string[] {

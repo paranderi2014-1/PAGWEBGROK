@@ -26,7 +26,7 @@ export const DIRTY_DOZEN_PAYLOADS: DirtyDozenCase[] = [
   },
   {
     id: 2,
-    name: "Unverified email write attempt",
+    name: "Unverified email with incomplete payload (email verification is optional)",
     path: "/users/user1/cases/CASE-1",
     operation: "create",
     auth: { uid: "user1", email_verified: false },

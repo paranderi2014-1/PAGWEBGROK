@@ -8,18 +8,12 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import {
-  GoogleAuthProvider,
-  onAuthStateChanged,
-  signInWithPopup,
-  signOut,
-  type User,
-} from "firebase/auth";
-import { auth, googleAuthProvider } from "@/lib/firebase";
+import { GoogleAuthProvider, signInWithPopup, type User } from "firebase/auth";
+import { auth, createWorkspaceProvider } from "@/lib/firebase";
 import { ensureUserProfile } from "@/lib/lexia-firestore";
+import { useAuth } from "@/lib/auth/firebase-auth";
 
 let cachedAccessToken: string | null = null;
-let isSigningIn = false;
 
 interface FirebaseContextValue {
   user: User | null;
@@ -34,70 +28,71 @@ interface FirebaseContextValue {
 
 const FirebaseContext = createContext<FirebaseContextValue | undefined>(undefined);
 
+/**
+ * Compatibilidad de las pantallas del espacio de trabajo con una única sesión
+ * Firebase. La identidad y su persistencia pertenecen exclusivamente a
+ * FirebaseAuthProvider; este contexto sólo conserva el token OAuth de Workspace.
+ */
 export function FirebaseProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-  const [authReady, setAuthReady] = useState(false);
-  const [authBusy, setAuthBusy] = useState(false);
-  const [authError, setAuthError] = useState<string | null>(null);
+  const { user, ready: authReady, busy, error, signOutUser: signOutFromAuth } = useAuth();
+  const [workspaceBusy, setWorkspaceBusy] = useState(false);
+  const [workspaceError, setWorkspaceError] = useState<string | null>(null);
   const [workspaceAccessToken, setWorkspaceAccessToken] = useState<string | null>(
     () => cachedAccessToken,
   );
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (nextUser) => {
-      setUser(nextUser);
-      setAuthReady(true);
-      if (nextUser) {
-        if (!isSigningIn && !cachedAccessToken) {
-          setWorkspaceAccessToken(null);
-        }
-        void ensureUserProfile(nextUser).catch((err) => {
-          console.error("Failed to sync user profile:", err);
-        });
-      } else {
-        cachedAccessToken = null;
-        setWorkspaceAccessToken(null);
-      }
+    if (!authReady) return;
+    if (!user) {
+      cachedAccessToken = null;
+      setWorkspaceAccessToken(null);
+      return;
+    }
+
+    let active = true;
+    void ensureUserProfile(user).catch((err) => {
+      if (!active) return;
+      const message =
+        err instanceof Error ? err.message : "No se pudo sincronizar el perfil con Firestore.";
+      setWorkspaceError(message);
+      console.error("Failed to sync user profile:", err);
     });
-    return unsubscribe;
-  }, []);
+    return () => {
+      active = false;
+    };
+  }, [authReady, user]);
 
   const signInWithGoogle = useCallback(async () => {
-    setAuthBusy(true);
-    setAuthError(null);
-    isSigningIn = true;
+    setWorkspaceBusy(true);
+    setWorkspaceError(null);
     try {
-      const result = await signInWithPopup(auth, googleAuthProvider);
+      const result = await signInWithPopup(auth, createWorkspaceProvider());
       const credential = GoogleAuthProvider.credentialFromResult(result);
       const token = credential?.accessToken ?? null;
       cachedAccessToken = token;
       setWorkspaceAccessToken(token);
       await ensureUserProfile(result.user);
       return result.user;
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "No se pudo iniciar sesión.";
-      setAuthError(message);
+    } catch (caught) {
+      const message =
+        caught instanceof Error ? caught.message : "No se pudo conectar con Google Workspace.";
+      setWorkspaceError(message);
       return null;
     } finally {
-      isSigningIn = false;
-      setAuthBusy(false);
+      setWorkspaceBusy(false);
     }
   }, []);
 
   const signOutUser = useCallback(async () => {
-    setAuthBusy(true);
-    setAuthError(null);
-    try {
-      await signOut(auth);
+    const result = await signOutFromAuth();
+    if (result.ok) {
       cachedAccessToken = null;
       setWorkspaceAccessToken(null);
-    } catch (error) {
-      const message = error instanceof Error ? error.message : "No se pudo cerrar sesión.";
-      setAuthError(message);
-    } finally {
-      setAuthBusy(false);
+      setWorkspaceError(null);
+    } else {
+      setWorkspaceError(result.message ?? "No se pudo cerrar sesión.");
     }
-  }, []);
+  }, [signOutFromAuth]);
 
   const clearWorkspaceToken = useCallback(() => {
     cachedAccessToken = null;
@@ -108,8 +103,8 @@ export function FirebaseProvider({ children }: { children: ReactNode }) {
     () => ({
       user,
       authReady,
-      authBusy,
-      authError,
+      authBusy: busy || workspaceBusy,
+      authError: workspaceError ?? error,
       workspaceAccessToken,
       signInWithGoogle,
       signOutUser,
@@ -118,8 +113,10 @@ export function FirebaseProvider({ children }: { children: ReactNode }) {
     [
       user,
       authReady,
-      authBusy,
-      authError,
+      busy,
+      error,
+      workspaceBusy,
+      workspaceError,
       workspaceAccessToken,
       signInWithGoogle,
       signOutUser,
