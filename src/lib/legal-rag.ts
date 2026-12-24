@@ -1,5 +1,7 @@
 import type { Caso } from "@/lib/lexia-data";
 import type { RagDocumentHit } from "@/lib/legal-sources";
+import { calcularPlazoProcesal } from "@/lib/legal-calendar";
+export { calcularPlazoProcesal } from "@/lib/legal-calendar";
 
 interface RagEntry {
   id: string;
@@ -887,22 +889,6 @@ export const LEGAL_RAG_CORPUS: RagEntry[] = [
   },
 ];
 
-// Feriados nacionales / judiciales referenciales 2026 (requiere contraste oficial CSJ)
-const REFERENTIAL_HOLIDAYS_2026 = new Set([
-  "2026-01-01",
-  "2026-03-01",
-  "2026-04-02",
-  "2026-04-03",
-  "2026-05-01",
-  "2026-05-14",
-  "2026-05-15",
-  "2026-06-12",
-  "2026-08-15",
-  "2026-09-29",
-  "2026-12-08",
-  "2026-12-25",
-]);
-
 function normalizeTerm(s: string): string {
   return s
     .toLowerCase()
@@ -949,41 +935,6 @@ export function buscarRepositorioRAG(queryText: string, materia?: string): RagDo
     excerpt: entry.excerpt,
     origin: "rag_internal" as const,
   }));
-}
-
-export function calcularPlazoProcesal(diasHabiles: number, fechaInicioIso?: string): {
-  diasHabiles: number;
-  fechaInicio: string;
-  fechaVencimientoEstimada: string;
-  feriadosExcluidos: string[];
-  nota: string;
-} {
-  const safeDays = Math.max(1, Math.min(90, Math.round(Number.isFinite(diasHabiles) ? diasHabiles : 5)));
-  const start = fechaInicioIso ? new Date(`${fechaInicioIso}T12:00:00Z`) : new Date();
-  const validStart = Number.isNaN(start.getTime()) ? new Date() : start;
-  const cursor = new Date(validStart);
-  const skippedHolidays: string[] = [];
-  let counted = 0;
-
-  while (counted < safeDays) {
-    cursor.setUTCDate(cursor.getUTCDate() + 1);
-    const day = cursor.getUTCDay();
-    const iso = cursor.toISOString().slice(0, 10);
-    if (day === 0 || day === 6) continue;
-    if (REFERENTIAL_HOLIDAYS_2026.has(iso)) {
-      skippedHolidays.push(iso);
-      continue;
-    }
-    counted += 1;
-  }
-
-  return {
-    diasHabiles: safeDays,
-    fechaInicio: validStart.toISOString().slice(0, 10),
-    fechaVencimientoEstimada: cursor.toISOString().slice(0, 10),
-    feriadosExcluidos: skippedHolidays,
-    nota: "Cálculo orientativo según Art. 148 CPC. Verifique asuetos y acordadas vigentes de la CSJ.",
-  };
 }
 
 export function consultarExpedienteMesa(activeCase?: Caso | null) {
