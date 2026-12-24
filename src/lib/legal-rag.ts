@@ -1,6 +1,5 @@
 import type { Caso } from "@/lib/lexia-data";
 import type { RagDocumentHit } from "@/lib/legal-sources";
-import { calcularPlazoProcesal } from "@/lib/legal-calendar";
 export { calcularPlazoProcesal } from "@/lib/legal-calendar";
 
 interface RagEntry {
