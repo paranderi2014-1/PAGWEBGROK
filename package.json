@@ -16,7 +16,7 @@
     "preview:stop": "node scripts/preview.mjs stop",
     "typecheck": "tsc --noEmit",
     "check:auth": "node scripts/check-auth-invariant.mjs",
-    "test": "node --test 'scripts/**/*.test.mjs' && node --experimental-strip-types --test src/lib/app-data/app-data.test.ts src/lib/app-data/readiness-schedule.test.ts src/lib/auth/gate-identity.test.ts src/lib/auth/sign-in-gate.test.ts src/lib/preview-path-prefix.test.ts src/lib/security/request-guard.test.ts src/lib/legal-sources.test.ts src/lib/security/persistence-guard.test.ts src/lib/legal-calendar.test.ts",
+    "test": "node --test 'scripts/**/*.test.mjs' && node --experimental-strip-types --test src/lib/app-data/app-data.test.ts src/lib/app-data/readiness-schedule.test.ts src/lib/auth/gate-identity.test.ts src/lib/auth/sign-in-gate.test.ts src/lib/preview-path-prefix.test.ts src/lib/security/request-guard.test.ts src/lib/legal-sources.test.ts src/lib/security/persistence-guard.test.ts src/lib/legal-calendar.test.ts src/lib/official-fetch.test.ts",
     "lint": "eslint .",
     "format": "prettier --write ."
   },
