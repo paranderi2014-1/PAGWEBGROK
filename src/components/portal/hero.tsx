@@ -1,87 +1,78 @@
-import { useRef, type MouseEvent } from "react";
 import { Link } from "@tanstack/react-router";
-import { ArrowUpRight } from "lucide-react";
 
 /**
- * Hero original del repositorio (fotografía arquitectónica en video, degradado
- * dorado y paralaje suave) con el contenido del ecosistema de doce aplicaciones.
+ * Portada de referencia de LEX IA Paraguay.
+ * Conserva la proporción original 4:3 (1536 × 1152).
+ * Los enlaces transparentes se superponen a los controles de la imagen.
  */
+const COVER_IMAGE =
+  "https://media.base44.com/images/public/6b2b3a837ef6fe4520d634e7/9f1705e9dc6df185602b4d02bcea269f_lexia-portada.webp";
+
+const hotspots = [
+  { label: "Inicio", to: "/", left: "29.2%", top: "17.5%", width: "4.2%", height: "5.8%" },
+  { label: "Soluciones", to: "/apps", left: "32.8%", top: "17.5%", width: "5.2%", height: "5.8%" },
+  { label: "Legislación", to: "/marco-legal", left: "38.2%", top: "17.5%", width: "5.2%", height: "5.8%" },
+  { label: "Jurisprudencia", to: "/criterio", left: "43.3%", top: "17.5%", width: "6.3%", height: "5.8%" },
+  { label: "Nosotros", to: "/plataforma", left: "49.4%", top: "17.5%", width: "5.1%", height: "5.8%" },
+  { label: "Contacto", to: "/contacto", left: "66.8%", top: "17.5%", width: "7.2%", height: "5.8%" },
+  { label: "Explorar soluciones", to: "/apps", left: "8.8%", top: "65.8%", width: "13.2%", height: "5.7%" },
+  { label: "Conocer LexIA Paraguay", to: "/plataforma", left: "68.5%", top: "65.5%", width: "14.1%", height: "5.8%" },
+] as const;
+
+const socials = [
+  { label: "LinkedIn", href: "https://www.linkedin.com/" },
+  { label: "Facebook", href: "https://www.facebook.com/" },
+  { label: "Telegram", href: "https://telegram.org/" },
+  { label: "X", href: "https://x.com/" },
+  { label: "Instagram", href: "https://www.instagram.com/" },
+] as const;
+
 export function Hero() {
-  const ref = useRef<HTMLElement>(null);
-
-  function onMove(e: MouseEvent<HTMLElement>) {
-    const el = ref.current;
-    if (!el || window.matchMedia("(pointer: coarse)").matches) return;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5;
-    const y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.setProperty("--px", x.toFixed(4));
-    el.style.setProperty("--py", y.toFixed(4));
-    el.style.setProperty("--sx", `${((x + 0.5) * 100).toFixed(1)}%`);
-    el.style.setProperty("--sy", `${((y + 0.5) * 100).toFixed(1)}%`);
-  }
-
-  function onLeave() {
-    const el = ref.current;
-    if (!el) return;
-    el.style.setProperty("--px", "0");
-    el.style.setProperty("--py", "0");
-    el.style.setProperty("--sx", "50%");
-    el.style.setProperty("--sy", "36%");
-  }
-
   return (
-    <section id="top" className="hero" ref={ref} onMouseMove={onMove} onMouseLeave={onLeave}>
-      <video className="hero-video" autoPlay muted loop playsInline preload="metadata" aria-hidden="true">
-        <source src="/hero.mp4" type="video/mp4" />
-      </video>
-      <div className="hero-shade" />
-      <div className="hero-spot" />
-      <div className="hero-grid" aria-hidden="true" />
-
-      <div className="hero-copy">
-        <div className="kicker">
-          <i />
-          Tecnología jurídica premium · Paraguay
-        </div>
-        <h1>
-          <span className="hero-line">El ecosistema</span>
-          <span className="film-gradient">LegalTech</span>
-          <span className="hero-place">del Paraguay</span>
-        </h1>
-        <p className="hero-lead">
-          Doce aplicaciones para la operación jurídica y la infraestructura empresarial del derecho.
-          Investigación con fuentes citadas, expedientes, contratos y compliance, con criterio humano
-          al final de cada resultado.
-        </p>
-        <div className="hero-actions">
-          <Link to="/apps" className="btn btn-gold">
-            Explorar las doce aplicaciones
-            <ArrowUpRight size={18} />
-          </Link>
-          <Link to="/demo" className="btn btn-ghost">
-            Solicitar demostración
-          </Link>
-        </div>
-      </div>
-
-      <div className="spatial">
-        <Link to="/apps" className="visor visor-a">
-          <span>Catálogo</span>
-          <strong>12 aplicaciones</strong>
-          <p>Dos generaciones: operación jurídica diaria e infraestructura empresarial del derecho.</p>
-        </Link>
-        <Link to="/plataforma" className="visor visor-b">
-          <span>Identidad</span>
-          <strong>Un solo proveedor</strong>
-          <p>Acceso con Firebase. La navegación por el portal no requiere iniciar sesión.</p>
-        </Link>
-        <Link to="/criterio" className="visor visor-c">
-          <span>Criterio</span>
-          <strong>Revisión humana</strong>
-          <p>Cada resultado es orientativo y se contrasta en la fuente oficial. Nada es un dictamen.</p>
-        </Link>
-      </div>
+    <section id="top" className="reference-cover" aria-label="Portada oficial de LexIA Paraguay">
+      <img
+        className="reference-cover-image"
+        src={COVER_IMAGE}
+        alt="LexIA Paraguay: El futuro del Derecho comienza aquí. Ecosistema jurídico digital de la República del Paraguay."
+        width="1536"
+        height="1152"
+        fetchPriority="high"
+        decoding="async"
+      />
+      <nav className="reference-hotspots" aria-label="Navegación principal de la portada">
+        {hotspots.map((item) => (
+          <Link
+            key={item.label}
+            to={item.to}
+            className="reference-hotspot"
+            style={{
+              left: item.left,
+              top: item.top,
+              width: item.width,
+              height: item.height,
+            }}
+            aria-label={item.label}
+            title={item.label}
+          />
+        ))}
+        {socials.map((item, index) => (
+          <a
+            key={item.label}
+            className="reference-hotspot"
+            href={item.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            style={{
+              left: `${75.0 + index * 1.48}%`,
+              top: "17.7%",
+              width: "1.55%",
+              height: "4.4%",
+            }}
+            aria-label={item.label}
+            title={item.label}
+          />
+        ))}
+      </nav>
     </section>
   );
 }
