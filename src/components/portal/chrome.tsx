@@ -195,9 +195,6 @@ export function Footer() {
                 <Link to="/planes">Planes y modalidades</Link>
               </li>
               <li>
-                <Link to="/auditoria">Auditoría y seguridad</Link>
-              </li>
-              <li>
                 <Link to="/apps">Catálogo completo · {APPS.length} aplicaciones</Link>
               </li>
             </ul>

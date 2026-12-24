@@ -3,7 +3,6 @@ import { Hero } from "@/components/portal/hero";
 import { Pillars } from "@/components/portal/pillars";
 import { Plans } from "@/components/portal/plans";
 import { Faq } from "@/components/portal/faq";
-import { AuditTable } from "@/components/portal/audit";
 import { Section, Trace } from "@/components/portal/section";
 import { JsonLd, Reveal, useReveal } from "@/components/portal/effects";
 import { ORGANIZATION_JSON_LD, pageHead } from "@/lib/portal/seo";
@@ -169,17 +168,6 @@ function Home() {
         lead="Contratación mensual o anual, con prueba de siete días prevista para la modalidad de estudio. Sin precios publicados: se definen con el equipo comercial."
       >
         <Plans />
-      </Section>
-
-      {/* 7. Auditoría y seguridad */}
-      <Section
-        id="auditoria"
-        eyebrow="Auditoría y seguridad"
-        title="Registro público de la reparación"
-        lead="La auditoría técnica de este portal queda a la vista: causa raíz del fallo de acceso, hallazgos de seguridad y la prueba que demuestra cada reparación."
-        className="section-tint"
-      >
-        <AuditTable />
       </Section>
 
       {/* 8. Preguntas frecuentes */}

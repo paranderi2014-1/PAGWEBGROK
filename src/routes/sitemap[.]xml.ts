@@ -9,7 +9,6 @@ const STATIC_PATHS = [
   "/criterio",
   "/marco-legal",
   "/planes",
-  "/auditoria",
   "/contacto",
   "/demo",
   "/privacidad",

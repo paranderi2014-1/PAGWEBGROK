@@ -15,6 +15,7 @@ export const Route = createFileRoute("/robots.txt")({
           "Disallow: /forgot-password",
           "Disallow: /reset-password",
           "Disallow: /api/",
+          "Disallow: /auditoria",
           "",
           `Sitemap: ${origin}/sitemap.xml`,
           "",
