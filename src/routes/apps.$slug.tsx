@@ -6,6 +6,7 @@ import {
   GENERATION_LABEL,
   STATUS_LABEL,
   getApp,
+  getAppLaunchUrl,
   relatedApps,
   type AppEntry,
 } from "@/lib/portal/apps";
@@ -41,6 +42,7 @@ function AppPage() {
 function AppDetail({ app }: { app: AppEntry }) {
   useReveal();
   const related = relatedApps(app);
+  const launchUrl = getAppLaunchUrl(app);
 
   return (
     <article>
@@ -68,8 +70,8 @@ function AppDetail({ app }: { app: AppEntry }) {
             <span className="app-status" data-status={app.status}>
               {STATUS_LABEL[app.status]}
             </span>
-            {app.url ? (
-              <a className="btn btn-gold" href={app.url} rel="noopener noreferrer" target="_blank">
+            {launchUrl ? (
+              <a className="btn btn-gold" href={launchUrl} rel="noopener noreferrer" target="_blank">
                 Abrir aplicación
               </a>
             ) : (
