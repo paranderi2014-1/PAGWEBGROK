@@ -1,6 +1,8 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { z } from "zod";
-import { getSql } from "@/lib/db";
+import { dbSource, getSql } from "@/lib/db";
+import { canPersistContactInEnvironment } from "@/lib/security/persistence-guard";
+import { consumeRateLimit, getClientAddress } from "@/lib/security/request-guard";
 
 /**
  * Registro de solicitudes de contacto y demostración.
@@ -62,31 +64,6 @@ async function ensureContactTable(): Promise<void> {
   return tableReady;
 }
 
-const WINDOW_MS = 10 * 60 * 1000;
-const MAX_PER_WINDOW = 6;
-const hits = new Map<string, { count: number; resetAt: number }>();
-
-function rateLimited(key: string): boolean {
-  const now = Date.now();
-  const entry = hits.get(key);
-  if (!entry || entry.resetAt < now) {
-    hits.set(key, { count: 1, resetAt: now + WINDOW_MS });
-    return false;
-  }
-  entry.count += 1;
-  if (hits.size > 5000) {
-    for (const [candidate, value] of hits) {
-      if (value.resetAt < now) hits.delete(candidate);
-    }
-  }
-  return entry.count > MAX_PER_WINDOW;
-}
-
-function clientKey(request: Request): string {
-  const forwarded = request.headers.get("x-forwarded-for") ?? "";
-  return forwarded.split(",")[0]?.trim() || request.headers.get("x-real-ip") || "local";
-}
-
 function reference(): string {
   const stamp = Date.now().toString(36).toUpperCase();
   const salt = Math.random().toString(36).slice(2, 6).toUpperCase();
@@ -97,10 +74,21 @@ export const Route = createFileRoute("/api/contact")({
   server: {
     handlers: {
       POST: async ({ request }) => {
-        if (rateLimited(clientKey(request))) {
+        const rate = consumeRateLimit(
+          `contact:${getClientAddress(request)}`,
+          6,
+          10 * 60 * 1000,
+        );
+        if (!rate.allowed) {
           return Response.json(
             { ok: false, message: "Demasiadas solicitudes desde esta conexión. Esperá unos minutos." },
-            { status: 429 },
+            {
+              status: 429,
+              headers: {
+                "Retry-After": String(rate.retryAfterSeconds),
+                "Cache-Control": "no-store",
+              },
+            },
           );
         }
 
@@ -133,6 +121,16 @@ export const Route = createFileRoute("/api/contact")({
           return Response.json(
             { ok: false, message: "Revisá los campos marcados.", errors: { consentimiento: "Necesitamos tu consentimiento." } },
             { status: 400 },
+          );
+        }
+
+        if (!canPersistContactInEnvironment(process.env.NODE_ENV === "production", dbSource)) {
+          return Response.json(
+            {
+              ok: false,
+              message: "El registro de solicitudes no está disponible: falta configurar una base de datos persistente. No se guardó el mensaje.",
+            },
+            { status: 503, headers: { "Cache-Control": "no-store" } },
           );
         }
 
