@@ -1,5 +1,5 @@
 import { Link } from "@tanstack/react-router";
-import { STATUS_LABEL, type AppEntry } from "@/lib/portal/apps";
+import { getAppLaunchUrl, STATUS_LABEL, type AppEntry } from "@/lib/portal/apps";
 
 /**
  * Tarjeta oscura del ecosistema: reutiliza la tarjeta original del repositorio
@@ -13,6 +13,8 @@ export function toneFor(app: AppEntry): string {
 }
 
 export function AppCard({ app, delay = 0 }: { app: AppEntry; delay?: number }) {
+  const launchUrl = getAppLaunchUrl(app);
+
   return (
     <article className={`tilt reveal reveal-d${(delay % 5) + 1}`}>
       <div className={`product tone-${toneFor(app)}`}>
@@ -42,9 +44,16 @@ export function AppCard({ app, delay = 0 }: { app: AppEntry; delay?: number }) {
           <span className="app-status" data-status={app.status}>
             {STATUS_LABEL[app.status]}
           </span>
-          <Link to="/apps/$slug" params={{ slug: app.slug }}>
-            Ver ficha <span aria-hidden="true">→</span>
-          </Link>
+          <div className="app-card-links">
+            <Link to="/apps/$slug" params={{ slug: app.slug }}>
+              Ver ficha <span aria-hidden="true">→</span>
+            </Link>
+            {launchUrl ? (
+              <a href={launchUrl} target="_blank" rel="noopener noreferrer">
+                Abrir aplicación <span aria-hidden="true">↗</span>
+              </a>
+            ) : null}
+          </div>
         </div>
       </div>
     </article>
