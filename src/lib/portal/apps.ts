@@ -423,6 +423,17 @@ export function getApp(slug: string): AppEntry | undefined {
   return APPS.find((app) => app.slug === slug);
 }
 
+/** Devuelve una URL de lanzamiento sólo para productos disponibles y HTTPS. */
+export function getAppLaunchUrl(app: Pick<AppEntry, "status" | "url">): string | undefined {
+  if (app.status !== "disponible" || !app.url) return undefined;
+  try {
+    const target = new URL(app.url);
+    return target.protocol === "https:" && target.hostname ? target.toString() : undefined;
+  } catch {
+    return undefined;
+  }
+}
+
 export function appsByGeneration(generation: 1 | 2): AppEntry[] {
   return APPS.filter((app) => app.generation === generation);
 }
