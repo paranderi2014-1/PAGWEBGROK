@@ -21,10 +21,11 @@ el método, la evidencia ejecutada y lo que queda abierto.
 
 La configuración con la que se importó el proyecto no podía autenticar a nadie:
 
-- `firebase-applet-config.json` trae `"apiKey": "******"` (valor redactado) y
-  `projectId` del proyecto `gen-lang-client-0435515630`, distinto del proyecto
-  declarado por la dirección (`pagina-web-oficial-12apps`). Toda petición a
-  Firebase Auth responde `auth/api-key-not-valid`.
+- `firebase-applet-config.json` conserva una configuración heredada del
+  proyecto `gen-lang-client-0435515630`, distinto del proyecto previsto para
+  el portal (`pagina-web-oficial-12apps`). Ese archivo contiene una clave API
+  de cliente del proyecto antiguo y no debe utilizarse para autenticar el
+  portal.
 - Coexistían **dos autoridades de sesión**: el `AuthProvider` de la plantilla
   (Better Auth) y el `FirebaseProvider` del proyecto. Ninguna pantalla leía la
   misma sesión que la otra.
@@ -36,10 +37,14 @@ La configuración con la que se importó el proyecto no podía autenticar a nadi
 La configuración pública se lee de variables `VITE_FIREBASE_*`
 (`src/lib/firebase-config.ts`) y, cuando faltan claves, la interfaz muestra un
 estado de configuración explícito en lugar de fallar en silencio. Las rutas de
-acceso existen y comparten la sesión de Firebase. El archivo
-`firebase-applet-config.json` permanece en el repositorio únicamente porque
-`src/lib/legal-agent.server.ts` lee de allí el `projectId` para Firebase AI
-Logic; su `apiKey` redactada ya no se usa en ninguna parte.
+acceso existen y comparten la sesión de Firebase. La revisión del código confirma
+que `legal-agent.server.ts` también construye su configuración de Firebase AI
+Logic a partir de `firebaseConfig`, alimentado por esas variables de entorno;
+no lee el `projectId` del archivo JSON. Por tanto, `firebase-applet-config.json`
+es actualmente un artefacto heredado no consumido por el código de ejecución.
+La clave API incluida en ese archivo es una clave de cliente, no una contraseña;
+aun así, corresponde restringirla en Google Cloud y retirarla del repositorio si
+ninguna herramienta externa la necesita.
 
 ## 3. Dependencias
 
@@ -115,3 +120,25 @@ Doce pruebas de la plantilla fallaban. La revisión distinguió dos causas:
 7. **Bun**: el repositorio conserva `bun.lock`, que no se regeneró en esta rama;
    conviene alinearlo o retirarlo para no dejar dos lockfiles con versiones
    distintas.
+
+## 7. Verificación de sincronización y entorno — 23/12/2026
+
+- **Base44 ↔ GitHub**: la rama `build-public-portal` apunta en ambas plataformas
+  al commit `f02cb5bbd3566ee2288f1b372449a96d39ce6d70`; el árbol de trabajo está
+  limpio. No hay diferencias pendientes de sincronización.
+- **Relación con `main`**: `build-public-portal` está 18 commits por delante y
+  ninguno por detrás. No se realizó ni se recomienda una fusión automática.
+- **Pruebas ejecutadas en esta revisión**: `npm test` — 256 aprobadas, 0
+  fallidas; `npm run typecheck` — correcto; `npm run lint` — 0 errores y 6
+  advertencias `react-refresh`; `npm audit` — 0 vulnerabilidades.
+- **Variables del entorno de auditoría Base44**: no estaban configuradas
+  `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`,
+  `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`, `VITE_SITE_URL`,
+  `DATABASE_URL` ni `GEMINI_API_KEY`. Esto describe el entorno inspeccionado,
+  no demuestra por sí solo el estado de otros entornos.
+- **Vercel**: en el equipo LexIAParaguay no se encontró un proyecto vinculado al
+  repositorio `paranderi2014-1/PAGWEBGROK`. Los proyectos visibles están ligados
+  a otros repositorios. El despliegue de este repositorio queda pendiente de
+  vincular al proyecto Vercel correcto y configurar sus variables; no se creó
+  ni modificó ningún proyecto de Vercel durante esta revisión.
+
