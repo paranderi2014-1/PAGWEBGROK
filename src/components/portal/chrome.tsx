@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "@tanstack/react-router";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { LogIn, LogOut, Menu, Moon, Scale, Sun, X } from "lucide-react";
 import { displayNameOf, useAuth } from "@/lib/auth/firebase-auth";
 import { APPS, appsByGeneration } from "@/lib/portal/apps";
@@ -29,6 +29,7 @@ export function Header() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { user, ready, signOutUser } = useAuth();
+  const isHome = useRouterState({ select: (state) => state.location.pathname === "/" });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -38,6 +39,9 @@ export function Header() {
   }, []);
 
   const shortName = displayNameOf(user);
+
+  // La portada de referencia incluye su propia navegación interactiva.
+  if (isHome) return null;
 
   return (
     <header className={scrolled ? "nav-bar nav-scrolled" : "nav-bar"}>
